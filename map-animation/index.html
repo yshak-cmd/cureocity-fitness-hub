@@ -1,0 +1,357 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Near you, in 3D</title>
+<style>
+@font-face { font-family: Manrope; src: url(assets/Manrope-Medium.woff2); font-weight: 500; }
+@font-face { font-family: Manrope; src: url(assets/Manrope-SemiBold.woff2); font-weight: 600; }
+@font-face { font-family: Inter; src: url(assets/Inter-Regular.woff2); font-weight: 400; }
+@font-face { font-family: Inter; src: url(assets/Inter-Medium.woff2); font-weight: 500; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #fff; }
+#c { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
+#pins { position: absolute; inset: 0; pointer-events: none; }
+.pin { position: absolute; width: 0; height: 0; --len: 90px; }
+.tag { position: absolute; left: 0; bottom: var(--len); display: grid; gap: 7px; padding: 14px 20px 15px; border-radius: 16px; background: #fff; white-space: nowrap;
+  box-shadow: 0 0 0 1px rgba(20, 20, 22, .07), 0 16px 36px rgba(20, 20, 22, .1); transform-origin: 50% 100%; }
+.tag b { font: 500 20px/1 Manrope, sans-serif; letter-spacing: -.01em; color: #141416; }
+.tag small { font: 400 16px/1 Inter, sans-serif; color: #5E5E66; }
+.hub .tag { background: #141416; box-shadow: 0 18px 40px rgba(20, 20, 22, .24); }
+.hub .tag b { color: #fff; } .hub .tag small { color: rgba(255, 255, 255, .72); }
+.stem { position: absolute; left: -.75px; bottom: 0; width: 1.5px; height: var(--len); background: linear-gradient(rgba(20, 20, 22, .55), rgba(20, 20, 22, .16)); transform-origin: 50% 100%; }
+.dot { position: absolute; left: -17px; top: -6px; width: 34px; height: 12px; border-radius: 50%; background: rgba(20, 20, 22, .1); }
+.dot::after { content: ""; position: absolute; left: 13px; top: 2px; width: 8px; height: 8px; border-radius: 50%; background: #141416; }
+.hub .dot { background: rgba(224, 80, 90, .18); }
+.hub .dot::after { background: #E0505A; }
+.rip { position: absolute; left: -17px; top: -6px; width: 34px; height: 12px; border-radius: 50%; border: 1.5px solid #E0505A; opacity: 0; }
+</style></head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div id="pins"></div>
+<script type="module">
+import * as THREE from './node_modules/three/build/three.module.js';
+
+const T = await (await fetch('town.json')).json();
+await Promise.all(['500 20px Manrope', '400 16px Inter', '500 16px Inter'].map(f => document.fonts.load(f)));
+const W = 1920, H = 1080;
+
+// ------------------------------------------------------------ world: the site's plan (x east, y south, z up) -> three (X east, Y up, Z south), centred on the hub
+const HB = T.hub, HX = (HB[0] + HB[2]) / 2, HY = (HB[1] + HB[3]) / 2;
+const L = (x, y) => [x - HX, y - HY];
+const K = 2.4;                       // the blocks stand a kerb above the roads
+const R = 1320;                      // the part of town that is drawn (radius around the hub)
+const FOG_NEAR = 640, FOG_FAR = 1240;
+
+// a fog measured from the hub, not from the camera, so the model fades out in a circle like a model on a white table
+THREE.ShaderChunk.fog_pars_vertex = '#ifdef USE_FOG\n varying vec2 vFogXZ;\n#endif';
+THREE.ShaderChunk.fog_vertex = '#ifdef USE_FOG\n vFogXZ = ( modelMatrix * vec4( transformed, 1.0 ) ).xz;\n#endif';
+THREE.ShaderChunk.fog_pars_fragment = '#ifdef USE_FOG\n uniform vec3 fogColor;\n varying vec2 vFogXZ;\n uniform float fogNear;\n uniform float fogFar;\n#endif';
+THREE.ShaderChunk.fog_fragment = '#ifdef USE_FOG\n float fogFactor = smoothstep( fogNear, fogFar, length( vFogXZ ) );\n gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor );\n#endif';
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(window.devicePixelRatio || 1);
+renderer.setSize(W, H, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#ffffff');
+scene.fog = new THREE.Fog('#ffffff', FOG_NEAR, FOG_FAR);
+
+// ------------------------------------------------------------ light: from the west and high, as on the site (shadows fall east)
+const hemi = new THREE.HemisphereLight('#ffffff', '#c9c7c2', 1.95);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight('#ffffff', 1.85);
+const sd = new THREE.Vector3(-T.sun[0], 1, -T.sun[1]).normalize();
+sun.position.copy(sd.clone().multiplyScalar(1600));
+sun.target.position.set(0, 0, 0);
+sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -1350, right: 1350, top: 1350, bottom: -1350, near: 10, far: 3600 });
+sun.shadow.bias = -0.0004;
+sun.shadow.normalBias = 0.6;
+sun.shadow.intensity = 0.8;
+scene.add(sun, sun.target);
+
+// ------------------------------------------------------------ the ground: one big painted texture (cutting-mat grid, roads, centre lines, names)
+const GS = 2 * R + 60, GT = Math.min(8192, renderer.capabilities.maxTextureSize);
+const gc = document.createElement('canvas'); gc.width = gc.height = GT;
+const g = gc.getContext('2d');
+const px = v => v / GS * GT;                         // world units -> texture px
+const tx = (x, y) => { const [a, b] = L(x, y); return [px(a + GS / 2), px(b + GS / 2)]; };
+g.fillStyle = '#FCFCFB'; g.fillRect(0, 0, GT, GT);
+g.strokeStyle = 'rgba(20,20,22,.05)'; g.lineWidth = px(.9);
+for (let v = -1392; v < 1400; v += 48) {
+  let [a, b] = tx(v, -1400), [c, d] = tx(v, 1400); g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke();
+  [a, b] = tx(-1400, v); [c, d] = tx(1400, v); g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke();
+}
+for (const [x0, y0, x1, y1] of T.roads) {
+  const [a, b] = tx(x0, y0), [c, d] = tx(x1, y1);
+  g.fillStyle = '#EFEFEC'; g.fillRect(a, b, c - a, d - b);
+  g.strokeStyle = 'rgba(20,20,22,.08)'; g.lineWidth = px(1); g.strokeRect(a, b, c - a, d - b);
+}
+g.strokeStyle = '#FFFFFF'; g.lineWidth = px(1.3); g.setLineDash([px(7), px(9)]);
+for (const [x0, y0, x1, y1] of T.roads) {
+  let p, q;
+  if (x1 - x0 < y1 - y0) { const cx = (x0 + x1) / 2; p = tx(cx, Math.max(y0, -1400)); q = tx(cx, Math.min(y1, 1400)); }
+  else { const cy = (y0 + y1) / 2; p = tx(Math.max(x0, -1400), cy); q = tx(Math.min(x1, 1400), cy); }
+  g.beginPath(); g.moveTo(...p); g.lineTo(...q); g.stroke();
+}
+g.setLineDash([]);
+function label(text, along, mid, start, size) {
+  const [a, b] = along === 'ns' ? tx(mid, start) : tx(start, mid);
+  g.save(); g.translate(a, b); if (along === 'ns') g.rotate(Math.PI / 2);
+  g.font = `500 ${px(size)}px Inter`; g.fillStyle = 'rgba(20,20,22,.46)'; g.textBaseline = 'middle';
+  g.letterSpacing = `${px(1.6)}px`; g.fillText(text, 0, 0); g.restore();
+}
+for (const [t, al, m, s] of T.labels) label(t, al, m, s, 12.5);
+const groundTex = new THREE.CanvasTexture(gc);
+groundTex.colorSpace = THREE.SRGBColorSpace;
+groundTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+groundTex.generateMipmaps = true; groundTex.minFilter = THREE.LinearMipmapLinearFilter;
+const groundMat = new THREE.MeshStandardMaterial({ map: groundTex, roughness: 1, metalness: 0 });
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(GS, GS), groundMat);
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+// ------------------------------------------------------------ geometry helpers (no bottom faces)
+const col = h => new THREE.Color(h);
+function pushBox(A, x0, z0, x1, z1, y0, y1, c, uv) {
+  // x along X, z along Z, y up; c: a colour, or {top, side} colours
+  const top = c.top || c, side = c.side || c;
+  const F = [
+    [[x0, y1, z0], [x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [0, 1, 0], top],
+    [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], [0, 0, 1], side],
+    [[x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0], [0, 0, -1], side],
+    [[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0], [-1, 0, 0], side],
+    [[x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [1, 0, 0], side],
+  ];
+  for (const [a, b, cc, d, n, k] of F) {
+    // two triangles, wound so the normal faces out
+    const tri = n[1] === 1 ? [a, b, cc, a, cc, d] : [a, b, cc, a, cc, d];
+    for (const v of tri) {
+      A.p.push(...v); A.n.push(...n); A.c.push(k.r, k.g, k.b);
+      if (uv) A.uv.push((v[0] + GS / 2) / GS, 1 - (v[2] + GS / 2) / GS);
+    }
+  }
+}
+function geo(A) {
+  const G = new THREE.BufferGeometry();
+  G.setAttribute('position', new THREE.Float32BufferAttribute(A.p, 3));
+  G.setAttribute('normal', new THREE.Float32BufferAttribute(A.n, 3));
+  G.setAttribute('color', new THREE.Float32BufferAttribute(A.c, 3));
+  if (A.uv && A.uv.length) G.setAttribute('uv', new THREE.Float32BufferAttribute(A.uv, 2));
+  return G;
+}
+const NA = () => ({ p: [], n: [], c: [], uv: [] });
+
+// the kerbs: every block a little above the road, textured with the same ground so the grid runs over them
+{
+  const A = NA(), wc = col('#ffffff');
+  for (const [x0, y0, x1, y1] of T.blocks) {
+    const [a, b] = L(x0, y0), [c, d] = L(x1, y1);
+    const ca = Math.max(a, -GS / 2), cb = Math.max(b, -GS / 2), cc = Math.min(c, GS / 2), cd = Math.min(d, GS / 2);
+    if (ca >= cc || cb >= cd) continue;
+    pushBox(A, ca, cb, cc, cd, 0, K, wc, true);
+  }
+  const m = new THREE.Mesh(geo(A), new THREE.MeshStandardMaterial({ map: groundTex, roughness: 1, metalness: 0 }));
+  m.receiveShadow = true; m.castShadow = true; scene.add(m);
+}
+// gardens, the park's lawn and the avenue's median
+{
+  const A = NA();
+  for (const f of T.flats) {
+    const [x0, y0, x1, y1] = f.b; let [a, b] = L(x0, y0), [c, d] = L(x1, y1);
+    a = Math.max(a, -R - 200); b = Math.max(b, -R - 200); c = Math.min(c, R + 200); d = Math.min(d, R + 200);
+    if (a >= c || b >= d) continue;
+    const median = f.z[0] === 0;
+    const top = col(median ? '#F6F6F4' : f.top), side = col(median ? '#EAEAE7' : '#E6E8E3');
+    pushBox(A, a, b, c, d, median ? 0 : K, median ? 3 : K + 1.4, { top, side });
+  }
+  const m = new THREE.Mesh(geo(A), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }));
+  m.receiveShadow = true; scene.add(m);
+}
+
+// ------------------------------------------------------------ buildings: white clay blocks with recessed window bands and a parapet
+const WALL = col('#FFFFFF'), BAND = col('#E2E3E0'), RIM = col('#FAFAF9');
+function buildingGeo(w, d, h, bands = true) {
+  const A = NA(), x0 = -w / 2, x1 = w / 2, z0 = -d / 2, z1 = d / 2, F = T.floor;
+  const n = bands ? Math.floor(h / F) : 0;
+  let y = 0;
+  for (let k = 0; k < n; k++) {
+    const b = k * F;
+    pushBox(A, x0, z0, x1, z1, b, b + 6, WALL);
+    pushBox(A, x0 + 1.1, z0 + 1.1, x1 - 1.1, z1 - 1.1, b + 6, b + 11, BAND);
+    y = Math.min(h, b + F);
+    pushBox(A, x0, z0, x1, z1, b + 11, y, WALL);
+  }
+  if (y < h) pushBox(A, x0, z0, x1, z1, y, h, WALL);
+  // the parapet
+  const e = 1.3, r = 1.5;
+  pushBox(A, x0, z0, x1, z0 + e, h, h + r, RIM); pushBox(A, x0, z1 - e, x1, z1, h, h + r, RIM);
+  pushBox(A, x0, z0 + e, x0 + e, z1 - e, h, h + r, RIM); pushBox(A, x1 - e, z0 + e, x1, z1 - e, h, h + r, RIM);
+  return geo(A);
+}
+const csTex = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+  x.filter = 'blur(14px)'; x.fillStyle = 'rgba(30,32,40,1)'; x.fillRect(52, 52, 152, 152);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+function contact(w, d, cx, cz, k = .42) {
+  const m = new THREE.MeshBasicMaterial({ map: csTex, transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 });
+  const pl = new THREE.Mesh(new THREE.PlaneGeometry(w / .594, d / .594), m);
+  pl.rotation.x = -Math.PI / 2; pl.position.set(cx + 4, K + .06, cz + 2); pl.renderOrder = 1; scene.add(pl);
+  return { m, k };
+}
+function rand(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+const rnd = rand(682036);
+const blds = [];          // {obj, mat, delay, dur, drop}
+function addBuilding(b, h, kind) {
+  const [a, c] = L(b[0], b[1]), [d, e] = L(b[2], b[3]);
+  const cx = (a + d) / 2, cz = (c + e) / 2, dist = Math.hypot(cx, cz);
+  if (dist > R) return;
+  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .94, metalness: 0, transparent: true, opacity: 0 });
+  const m = new THREE.Mesh(buildingGeo(d - a, e - c, h), mat);
+  m.position.set(cx, K, cz); m.castShadow = true; m.receiveShadow = true; scene.add(m);
+  const delay = .62 + Math.pow(dist / R, .85) * 2.55 + rnd() * .22 + (kind === 'lm' ? .05 : 0);
+  blds.push({ obj: m, mat, delay, dur: 1.05, drop: 150 + rnd() * 70, base: K, cs: contact(d - a, e - c, cx, cz) });
+}
+for (const b of T.buildings) addBuilding(b.b, b.h, 'b');
+for (const b of T.landmarks) addBuilding(b.b, b.h, 'lm');
+
+// ------------------------------------------------------------ the hub: a larger clay block with a glass shopfront, ribbon windows, a plant room and its logo
+const HUBH = T.hubH, hubW = HB[2] - HB[0], hubD = HB[3] - HB[1];
+const hubGroup = new THREE.Group();
+{
+  const A = NA(), x0 = -hubW / 2, x1 = hubW / 2, z0 = -hubD / 2, z1 = hubD / 2;
+  const GL = col('#C9CCCB'), MUL = col('#F2F2F0'), RIB = col('#E3E4E1');
+  pushBox(A, x0, z0, x1, z1, 0, 1.6, WALL);
+  pushBox(A, x0 + 2.2, z0 + 2.2, x1 - 2.2, z1 - 2.2, 1.6, 12, GL);
+  for (let x = x0 + 9; x < x1 - 4; x += 9) { pushBox(A, x - .5, z0 + 2.2, x + .5, z0 + 2.9, 1.6, 12, MUL); pushBox(A, x - .5, z1 - 2.9, x + .5, z1 - 2.2, 1.6, 12, MUL); }
+  for (let z = z0 + 9; z < z1 - 4; z += 9) { pushBox(A, x0 + 2.2, z - .5, x0 + 2.9, z + .5, 1.6, 12, MUL); pushBox(A, x1 - 2.9, z - .5, x1 - 2.2, z + .5, 1.6, 12, MUL); }
+  pushBox(A, x0, z0, x1, z1, 12, HUBH, WALL);
+  // ribbon windows on the west, north and east faces (the south face carries the logo)
+  for (let k = 0; k < 4; k++) {
+    const ya = 18 + k * 12, yb = 23 + k * 12, e = 5, o = .3;
+    pushBox(A, x0 - o, z0 + e, x0, z1 - e, ya, yb, RIB);
+    pushBox(A, x0 + e, z0 - o, x1 - e, z0, ya, yb, RIB);
+    pushBox(A, x1, z0 + e, x1 + o, z1 - e, ya, yb, RIB);
+  }
+  const e = 1.4, r = 1.8;
+  pushBox(A, x0, z0, x1, z0 + e, HUBH, HUBH + r, RIM); pushBox(A, x0, z1 - e, x1, z1, HUBH, HUBH + r, RIM);
+  pushBox(A, x0, z0 + e, x0 + e, z1 - e, HUBH, HUBH + r, RIM); pushBox(A, x1 - e, z0 + e, x1, z1 - e, HUBH, HUBH + r, RIM);
+  pushBox(A, x1 - 34, z0 + 10, x1 - 12, z0 + 30, HUBH, HUBH + 7, WALL);
+  const m = new THREE.Mesh(geo(A), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .9, metalness: 0, transparent: true, opacity: 0 }));
+  m.castShadow = true; m.receiveShadow = true; hubGroup.add(m);
+  // the logo on the south face, as on the site
+  const lw = hubW * .84, lh = lw * 132 / 509;
+  const tex = await new THREE.TextureLoader().loadAsync('assets/logo-hub-ink.png');
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const lm = new THREE.Mesh(new THREE.PlaneGeometry(lw, lh), new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 1, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+  lm.position.set(0, HUBH - 9 - lh / 2, z1 + .15);
+  hubGroup.add(lm);
+  hubGroup.position.set(0, K, 0);
+  scene.add(hubGroup);
+  blds.push({ obj: hubGroup, mat: m.material, mat2: lm.material, delay: .18, dur: 1.25, drop: 300, base: K, hub: true, cs: contact(hubW, hubD, 0, 0, .55) });
+}
+
+// the rose glow on the ground round the hub, and the ring that runs out when it lands
+function radial(stops) {
+  const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d');
+  const gr = x.createRadialGradient(256, 256, 0, 256, 256, 256); for (const [o, s] of stops) gr.addColorStop(o, s);
+  x.fillStyle = gr; x.fillRect(0, 0, 512, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const glowMat = new THREE.MeshBasicMaterial({ map: radial([[0, 'rgba(224,80,90,.55)'], [.32, 'rgba(224,80,90,.32)'], [.7, 'rgba(224,80,90,.08)'], [1, 'rgba(224,80,90,0)']]),
+  transparent: true, depthWrite: false, opacity: 0, fog: false });
+const glow = new THREE.Mesh(new THREE.PlaneGeometry(330, 300), glowMat);
+glow.rotation.x = -Math.PI / 2; glow.position.y = K + .12; glow.renderOrder = 2; scene.add(glow);
+const ringMat = new THREE.MeshBasicMaterial({ color: '#E0505A', transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide });
+const ring = new THREE.Mesh(new THREE.RingGeometry(.985, 1, 160), ringMat);
+ring.rotation.x = -Math.PI / 2; ring.position.y = K + .2; ring.renderOrder = 3; scene.add(ring);
+const ring2Mat = ringMat.clone();
+const ring2 = new THREE.Mesh(new THREE.RingGeometry(.99, 1, 160), ring2Mat);
+ring2.rotation.x = -Math.PI / 2; ring2.position.y = K + .2; ring2.renderOrder = 3; scene.add(ring2);
+
+// ------------------------------------------------------------ pins (the site's tags), placed over the canvas each frame
+const pinsEl = document.getElementById('pins');
+const PINS = [];
+function addPin(k, name, sub, x, y, z, len, side, at) {
+  const el = document.createElement('div'); el.className = 'pin ' + k;
+  el.innerHTML = `<div class="tag"><b>${name}</b><small>${sub}</small></div><i class="stem"></i><i class="rip"></i><i class="dot"></i>`;
+  el.style.setProperty('--len', len + 'px'); pinsEl.appendChild(el);
+  PINS.push({ el, tag: el.querySelector('.tag'), stem: el.querySelector('.stem'), dot: el.querySelector('.dot'), rip: el.querySelector('.rip'),
+    p: new THREE.Vector3(x, y, z), side, at });
+}
+addPin('hub', 'Cureocity Fitness Hub', 'Door 56, RCC Building', hubW / 2 - 23, K + HUBH + 7, -hubD / 2 + 20, 64, 'c', 3.7);
+for (const p of T.places) {
+  const [x0, y0, x1, y1] = p.box; const at = p.at || [(x0 + x1) / 2, (y0 + y1) / 2]; const [a, b] = L(at[0], at[1]);
+  const len = { fab: 112, cup: 92, gok: 92 }[p.k];
+  addPin(p.k, p.name, p.sub, a, K + p.h, b, len, p.side, { fab: 4.3, cup: 4.65, gok: 5.0 }[p.k]);
+}
+
+// ------------------------------------------------------------ the camera's path
+const camera = new THREE.PerspectiveCamera(26, W / H, 10, 9000);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ss = v => { v = clamp(v); return v * v * v * (v * (v * 6 - 15) + 10); };       // smootherstep
+const eio = v => { v = clamp(v); return v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; };
+const eout = v => 1 - Math.pow(1 - clamp(v), 3);
+const easeSite = v => { v = clamp(v); return 1 - Math.pow(1 - v, 4); };             // close to the site's cubic-bezier(.16, 1, .3, 1)
+const lerp = (a, b, u) => a + (b - a) * u;
+function camAt(t) {
+  const azd = lerp(-66, 92 - 66, eio(t / 9.7)) + 1.75 * t;
+  const az = THREE.MathUtils.degToRad(azd);
+  const el = THREE.MathUtils.degToRad(lerp(60, 17.5, eio((t - .1) / 9.5)));
+  const d = lerp(2080, 1420, eio(t / 9.7)) - 7 * t;
+  // the target slides from the hub to a point right of it (along the final view's right), so the end frame holds Fabindia to Gokul
+  const k = eio((t - .8) / 9), ra = THREE.MathUtils.degToRad(43);
+  const tgt = new THREE.Vector3(Math.cos(ra) * 190 * k + 40 * k, lerp(0, 12, k), Math.sin(ra) * 190 * k - 70 * k);
+  camera.position.set(tgt.x - Math.sin(az) * Math.cos(el) * d, tgt.y + Math.sin(el) * d, tgt.z + Math.cos(az) * Math.cos(el) * d);
+  camera.lookAt(tgt);
+}
+
+// ------------------------------------------------------------ one frame at time t (seconds)
+const v3 = new THREE.Vector3();
+window.renderAt = (t) => {
+  for (const b of blds) {
+    const p = clamp((t - b.delay) / b.dur);
+    const fall = 1 - eout(p);
+    b.obj.position.y = b.base + b.drop * fall * fall * (b.hub ? 1 : .95);
+    const o = clamp(p / .32);
+    b.mat.opacity = o; b.mat.transparent = o < 1; b.mat.depthWrite = o > .5;
+    if (b.mat2) b.mat2.opacity = clamp((p - .2) / .4);
+    b.obj.traverse(m => { if (m.isMesh && m !== b.obj.children?.[1]) m.castShadow = p > .22; });
+    b.obj.visible = p > 0;
+    b.cs.m.opacity = b.cs.k * Math.pow(clamp((p - .45) / .55), 1.6);
+  }
+  // the hub lands at about 1.43 s: the glow fills in and a ring runs out across the town
+  const land = .18 + 1.25 * .92;
+  glowMat.opacity = .95 * easeSite((t - land) / 1.4);
+  const r1 = clamp((t - land) / 2.1), r2 = clamp((t - land - .55) / 2.1);
+  ring.scale.setScalar(lerp(70, 760, eout(r1))); ringMat.opacity = r1 > 0 && r1 < 1 ? .55 * (1 - r1) : 0;
+  ring2.scale.setScalar(lerp(70, 760, eout(r2))); ring2Mat.opacity = r2 > 0 && r2 < 1 ? .32 * (1 - r2) : 0;
+  camAt(t);
+  camera.updateMatrixWorld();
+  renderer.render(scene, camera);
+  for (const P of PINS) {
+    v3.copy(P.p).project(camera);
+    const x = (v3.x + 1) / 2 * W, y = (1 - v3.y) / 2 * H;
+    P.el.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`;
+    const u = t - P.at;
+    const dot = easeSite(u / .45), st = easeSite((u - .1) / .7), tg = easeSite((u - .32) / .8);
+    P.el.style.opacity = u > 0 ? 1 : 0;
+    P.dot.style.transform = `scale(${dot.toFixed(3)})`;
+    P.stem.style.transform = `scaleY(${st.toFixed(3)})`;
+    const sx = P.side === 'l' ? 'calc(-100% + 24px)' : P.side === 'r' ? '-24px' : '-50%';
+    P.tag.style.opacity = tg.toFixed(3);
+    P.tag.style.transform = `translate(${sx}, ${(14 * (1 - tg)).toFixed(2)}px) scale(${(.94 + .06 * tg).toFixed(4)})`;
+    if (P.el.classList.contains('hub')) {
+      const k = u - 1.1, c = k > 0 ? (k % 2.6) / 2.6 : -1;
+      P.rip.style.opacity = c >= 0 ? (.9 * (1 - c)).toFixed(3) : 0;
+      P.rip.style.transform = `scale(${c >= 0 ? (.4 + 2.6 * easeSite(c)).toFixed(3) : 0})`;
+    }
+  }
+  return true;
+};
+window.info = () => ({ gpu: renderer.getContext().getParameter(renderer.getContext().getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL || 0x1F01), tex: GT, blds: blds.length });
+window.renderAt(0);
+window.ready = true;
+</script>
+</body></html>

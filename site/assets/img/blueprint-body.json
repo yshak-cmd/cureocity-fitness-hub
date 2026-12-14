@@ -1,0 +1,7 @@
+{
+  "file": "blueprint-body.webp",
+  "what": "The Health Blueprint figure, front three-quarter view with the resting teal glow, as drawn by assets/js/body.js (a frosted mannequin made of soft shapes on the GPU).",
+  "source": "Rendered from the site's own code (scratchpad poster.py, 7 Dec 2026). Not a photo and not a person.",
+  "use": "Shown before the 3D figure draws, and in its place without WebGL or JavaScript. Sized to the stage height and centred, so it lines up with the live figure.",
+  "look_reference": "source-images/blueprint-body-reference.jpg (the user's reference, 7 Dec night)"
+}

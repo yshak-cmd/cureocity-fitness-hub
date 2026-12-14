@@ -1,0 +1,7 @@
+tools/
+.DS_Store
+**/.DS_Store
+*.py
+.env*
+.gitignore
+.vercelignore

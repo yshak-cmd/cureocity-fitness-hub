@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cureocity Fitness Hub · Low-fi wireframe</title>
+<style>
+:root{--ink:#1d1d1d;--mid:#6f6f6f;--line:#c4c4c4;--soft:#f2f2f2;--soft2:#e6e6e6;--note:#1d4ed8;--notebg:#e8efff;--toolh:46px}
+*{box-sizing:border-box}
+body{margin:0;background:#cfcfcf;color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+button{font:inherit;color:inherit}
+
+/* prototype toolbar (not part of the site) */
+.tool{position:sticky;top:0;z-index:300;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:9px 16px;background:#262626;color:#f5f5f5;font-size:13px}
+.tool strong{font-weight:600}
+.tool select{font:inherit;padding:4px 6px;border-radius:4px;border:0;max-width:230px}
+.seg{display:inline-flex;border:1px solid #666;border-radius:5px;overflow:hidden}
+.seg button{background:transparent;border:0;color:#ddd;padding:4px 11px;cursor:pointer}
+.seg button.on{background:#f5f5f5;color:#222}
+.chk{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.toollink{color:#f5f5f5}
+.stage{display:flex;justify-content:center;padding:24px 16px 80px}
+.frame{width:100%;max-width:1280px;background:#fff;outline:1px solid #9a9a9a;container-type:inline-size;container-name:site;position:relative}
+.frame.mobile{max-width:390px}
+
+/* annotations */
+.note{position:absolute;top:10px;left:10px;z-index:5;font:11px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--note);background:var(--notebg);padding:3px 7px;border-radius:3px;max-width:min(620px,80%);pointer-events:none}
+body.nonotes .note{display:none}
+.tbc{display:inline-block;font:600 10.5px/1.4 ui-monospace,Menlo,monospace;color:#8a5a00;background:#fff4d6;border:1px dashed #d9a400;border-radius:3px;padding:1px 5px;margin-left:4px;vertical-align:middle}
+body.nonotes .tbc{display:none}
+
+/* header */
+.hdr{position:sticky;top:var(--toolh);z-index:50;background:#fff;border-bottom:2px solid var(--ink);display:flex;align-items:center;gap:22px;padding:14px 32px}
+.logo{border:2px dashed var(--ink);padding:6px 10px;font-weight:800;font-size:12px;letter-spacing:.08em;text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:20px;align-items:center;flex:1}
+.nav>a,.dd>button{font-size:14px;text-decoration:none;background:none;border:0;padding:6px 0;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.nav>a.on,.dd.on>button{border-bottom-color:var(--ink);font-weight:650}
+.dd{position:relative}
+.dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px}
+.ddm{display:none;position:absolute;top:calc(100% + 10px);left:-16px;background:#fff;border:2px solid var(--ink);padding:16px;width:440px;grid-template-columns:1fr 1fr;gap:6px 24px;z-index:60}
+.dd:hover .ddm,.dd.open .ddm{display:grid}
+.ddm h6,.ftr h6{margin:0 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mid)}
+.ddm a{display:block;padding:5px 0;text-decoration:none;font-size:14px}
+.ddm a:hover{text-decoration:underline}
+.hdr-cta{display:flex;gap:10px;align-items:center;margin-left:auto}
+.burger{display:none;border:2px solid var(--ink);background:#fff;padding:6px 10px;font-size:13px;font-weight:650;cursor:pointer;border-radius:6px}
+.lp-tag{font-size:12px;color:var(--mid);border-left:1px solid var(--line);padding-left:14px}
+.mmenu{display:none;border-bottom:2px solid var(--ink);padding:8px 20px 18px;background:#fff}
+.mmenu.open{display:block}
+.mmenu a{display:block;padding:11px 0;border-bottom:1px solid var(--soft2);text-decoration:none}
+.mmenu a.subl{padding-left:16px;font-size:14px;color:#444}
+.mmenu .btn{width:100%;margin-top:14px}
+
+/* type */
+h1,h2,h3,h4{margin:0 0 12px;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:48px;font-weight:800}
+h2{font-size:30px;font-weight:750}
+h3{font-size:19px;font-weight:700}
+h4{font-size:15px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:#3d3d3d;max-width:60ch}
+.sub{color:#4a4a4a;max-width:62ch}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);margin-bottom:14px}
+.small{font-size:13px;color:var(--mid)}
+.center{text-align:center}.center .sub,.center .lead{margin-left:auto;margin-right:auto}
+
+/* layout */
+.sec{position:relative;padding:68px 56px;border-top:1px dashed #cfcfcf}
+.sec.alt{background:var(--soft)}
+.sec.tight{padding-top:44px;padding-bottom:44px}
+.g2,.g3,.g4,.g5{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.vc{align-items:center}
+.mt{margin-top:28px}.mt2{margin-top:44px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 10px}
+
+/* components */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 18px;border:2px solid var(--ink);border-radius:7px;background:#fff;font-weight:650;font-size:14px;text-decoration:none;cursor:pointer;line-height:1.2;text-align:center}
+.btn.pri{background:var(--ink);color:#fff}
+.btn.link{border:0;padding:0;background:none;text-decoration:underline;font-weight:650}
+.btn.sm{padding:7px 12px;font-size:13px}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--note);outline-offset:2px}
+.card{border:2px solid var(--line);border-radius:10px;padding:22px;background:#fff;position:relative}
+.card.hl{border-color:var(--ink)}
+a.card{display:block;text-decoration:none}
+a.card:hover{border-color:var(--ink)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--ink);border-radius:999px;padding:2px 9px;margin-bottom:10px}
+.tag.ghost{border-color:var(--line);color:var(--mid)}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;min-height:200px;padding:10px;border:1.5px solid var(--line);color:#555;font-size:12px;border-radius:8px;
+ background:linear-gradient(to top right,transparent calc(50% - .6px),#cdcdcd 50%,transparent calc(50% + .6px)),linear-gradient(to bottom right,transparent calc(50% - .6px),#cdcdcd 50%,transparent calc(50% + .6px)),#f4f4f4}
+.ph span{background:#fff;border:1px solid var(--line);padding:4px 8px;border-radius:4px;max-width:90%}
+.card .ph{margin-bottom:14px}
+.ico{display:inline-block;width:22px;height:22px;border:1.5px solid var(--ink);border-radius:6px;flex:none}
+.pi{display:flex;gap:10px;align-items:center;font-size:13.5px;font-weight:650}
+.proof{margin-top:26px;padding-top:18px;border-top:1px solid var(--soft2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;background:#fff;display:inline-flex;align-items:center;gap:7px}
+.chip .ico{width:14px;height:14px;border-radius:4px}
+ul.ck{list-style:none;padding:0;margin:10px 0 0}
+ul.ck li{padding:6px 0 6px 24px;position:relative;border-bottom:1px solid var(--soft2);font-size:14px}
+ul.ck li::before{content:"✓";position:absolute;left:2px;font-weight:700}
+ul.dot{margin:8px 0 0;padding-left:18px}
+ul.dot li{margin:5px 0}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.step{border-top:3px solid var(--ink);padding-top:14px}
+.step .n{font:700 12px/1 ui-monospace,Menlo,monospace;color:var(--mid);margin-bottom:8px;display:block}
+.step p{font-size:14px;color:#444}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px;align-items:center;padding:28px 0;border-bottom:1px solid var(--soft2)}
+.row2:last-child{border-bottom:0}
+.tblw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+.tbl th,.tbl td{border:1.5px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.tbl th{background:var(--soft2)}
+.tbl td.c,.tbl th.c{text-align:center}
+.q{color:#8a5a00;font-weight:700}
+.price{font-size:30px;font-weight:800;margin:6px 0 2px}
+.price .small{font-weight:500}
+.stats{display:flex;flex-wrap:wrap;gap:12px}
+.stat{flex:1 1 140px;border:2px solid var(--line);border-radius:10px;padding:16px;background:#fff;font-weight:650;font-size:14px}
+.stat b{display:block;font-size:22px;color:#bbb;margin-bottom:4px}
+.band{border:2px solid var(--ink);border-radius:14px;padding:44px;text-align:center}
+.dashed{border:2px dashed var(--line);border-radius:12px;padding:24px}
+.term{display:inline-flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden;margin:6px 0 10px;flex-wrap:wrap}
+.term button{border:0;background:#fff;padding:7px 10px;font-size:12.5px;font-weight:650;cursor:pointer;border-right:1.5px solid var(--ink)}
+.term button:last-child{border-right:0}
+.term button.on{background:var(--ink);color:#fff}
+.faq{border-top:1.5px solid var(--line);max-width:820px}
+details{border-bottom:1.5px solid var(--line)}
+details summary{cursor:pointer;padding:16px 30px 16px 0;font-weight:650;list-style:none;position:relative}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:20px;font-weight:400}
+details[open] summary::after{content:"–"}
+details p{color:#444;padding-bottom:8px}
+.pf fieldset{border:0;padding:0;margin:0 0 18px}
+.pf legend{font-weight:700;margin-bottom:8px}
+.opt{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:8px;padding:8px 13px;margin:0 8px 8px 0;cursor:pointer;font-size:14px;background:#fff}
+.opt:has(input:checked){border-color:var(--ink);background:var(--soft)}
+.pfres{border:2px solid var(--ink);border-radius:12px;padding:22px;background:#fff;align-self:start}
+
+.starts .card{display:flex;flex-direction:column}
+.starts .btns{margin-top:auto;padding-top:8px}
+.starts .tag{align-self:flex-start}
+.flip{display:inline-flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;margin:8px 0 30px}
+.flip button{border:0;background:#fff;color:var(--ink);padding:10px 20px;font:inherit;font-weight:650;cursor:pointer;transition:background .25s,color .25s}
+.flip button.on{background:var(--ink);color:#fff}
+.journey{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;text-align:left}
+.journey::before{content:"";position:absolute;left:7px;right:0;top:7px;border-top:2px dashed #bdbdbd;transition:border-color .4s}
+[data-mode=cur] .journey::before{border-top-style:solid;border-top-color:var(--ink)}
+.jstep{position:relative;padding-top:30px}
+.jstep::before{content:"";position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #bdbdbd;box-sizing:border-box;transition:background .3s var(--d,0ms),border-color .3s var(--d,0ms)}
+[data-mode=cur] .jstep::before{background:var(--ink);border-color:var(--ink)}
+.when{font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mid);margin-bottom:10px}
+.jfaces{display:grid}
+.jface{grid-area:1/1;border:2px solid var(--line);border-radius:10px;padding:14px;background:#fff;font-size:14px;line-height:1.45;transition:opacity .35s var(--d,0ms),transform .35s var(--d,0ms)}
+.jface.gym{border-style:dashed;color:#6f6f6f}
+.jface.cur{border-color:var(--ink);color:var(--ink)}
+[data-mode=gym] .jface.cur,[data-mode=cur] .jface.gym{opacity:0;transform:translateY(12px);pointer-events:none}
+.jsum{display:flex;align-items:center;justify-content:center;gap:10px 14px;flex-wrap:wrap;margin-top:26px;padding:16px 18px;border:2px solid var(--line);border-radius:12px;background:var(--soft)}
+.jsum .jl{font-weight:700;font-size:14px}
+.jsum .jface{border:0;padding:0;background:none;font-size:15px;--d:500ms}
+@media (prefers-reduced-motion: reduce){.jface,.jstep::before,.journey::before,.flip button{transition:none}}
+.band.dark{background:var(--ink);color:#fff;text-align:left}
+.band.dark .sub{color:#d6d6d6}
+.band.dark .eyebrow,.band.dark .small{color:#bdbdbd}
+.band.dark .chip{background:transparent;color:#fff;border-color:#777}
+.band.dark .chip .ico{border-color:#fff}
+.band.dark .btn{border-color:#fff;background:transparent;color:#fff}
+.band.dark .btn.pri{background:#fff;color:var(--ink)}
+.band.dark .ph{border-color:#555}
+
+/* forms */
+.f label.l{display:block;font-size:13px;font-weight:650;margin:14px 0 6px}
+.f input[type=text],.f input[type=tel],.f select{width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:7px;font:inherit;background:#fff}
+.f .row{display:flex;flex-wrap:wrap}
+.f .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;margin-top:14px}
+.f button[type=submit]{margin-top:18px;width:100%}
+
+/* footer */
+.ftr{border-top:2px solid var(--ink);padding:44px 56px 36px;background:var(--soft)}
+.ftr a{display:block;text-decoration:none;padding:3px 0;font-size:14px}
+.ftr a:hover{text-decoration:underline}
+.fine{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--mid);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* mobile bar, floating WhatsApp */
+.mbar{display:none;position:sticky;bottom:0;z-index:55;background:#fff;border-top:2px solid var(--ink);padding:8px;gap:8px}
+.mbar .btn{flex:1;padding:10px 6px;font-size:13px}
+.float-wa{position:fixed;right:22px;bottom:22px;z-index:70;border-radius:999px;box-shadow:0 3px 0 var(--ink)}
+
+/* modal, toast */
+.modal{position:fixed;inset:0;z-index:400;background:rgba(20,20,20,.5);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.mbox{background:#fff;width:min(520px,100%);max-height:90vh;overflow:auto;padding:28px;border:2px solid var(--ink);border-radius:12px;position:relative}
+.x{position:absolute;right:12px;top:8px;border:0;background:none;font-size:26px;cursor:pointer;line-height:1}
+.msg{border:2px solid var(--line);border-radius:10px;padding:14px;background:var(--soft);font-size:14px;margin:12px 0}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;z-index:500;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+.toast.on{opacity:1}
+
+/* sitemap (prototype page) */
+.sm{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:12px 0 28px}
+.sm a{border:2px solid var(--line);border-radius:8px;padding:14px;text-decoration:none;font-weight:650;font-size:14px;background:#fff}
+.sm a small{display:block;font-weight:400;color:var(--mid);margin-top:4px}
+.sm a:hover{border-color:var(--ink)}
+
+@container site (max-width: 940px){
+  .nav,.lp-tag{display:none}
+  .burger{display:inline-flex}
+  .g5{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .jface{font-size:13px;padding:12px}
+}
+@container site (max-width: 760px){
+  .sec{padding:44px 20px}
+  .sec.tight{padding:32px 20px}
+  .hdr{padding:12px 16px;gap:10px}
+  .nav,.hide-m,.lp-tag{display:none}
+  .burger{display:inline-flex}
+  h1{font-size:34px}
+  h2{font-size:24px}
+  .lead{font-size:16px}
+  .hero,.g2,.g3,.g4,.g5,.row2{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr!important}
+  .ph{min-height:170px!important}
+  .band{padding:28px 18px}
+  .ftr{padding:32px 20px}
+  .ftr .g4{grid-template-columns:1fr 1fr}
+  .mbar{display:flex}
+  .float-wa{display:none}
+  .note{position:static;display:block;max-width:none;margin:-26px 0 16px}
+  .flip{display:flex}
+  .flip button{flex:1;padding:10px 8px;font-size:13px}
+  .journey{grid-template-columns:1fr;gap:12px}
+  .journey::before{left:7px;right:auto;top:8px;bottom:8px;border-top:0;border-left:2px dashed #bdbdbd}
+  [data-mode=cur] .journey::before{border-left-style:solid;border-left-color:var(--ink)}
+  .jstep{padding:0 0 0 30px}
+  .jsum{justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+
+<div class="tool" id="tool">
+  <strong>Cureocity Fitness Hub · low-fi wireframe v3</strong>
+  <label>Page <select id="jump" aria-label="Jump to page"></select></label>
+  <span class="seg" role="group" aria-label="Viewport"><button data-view="desktop" class="on">Desktop</button><button data-view="mobile">Mobile</button></span>
+  <label class="chk"><input type="checkbox" id="notesT" checked> Section notes &amp; TBC tags</label>
+  <a href="#/sitemap" class="toollink">Sitemap</a>
+</div>
+
+<div class="stage">
+  <div class="frame" id="frame">
+    <header class="hdr" id="hdr"></header>
+    <div class="mmenu" id="mmenu"></div>
+    <main id="main"></main>
+    <footer class="ftr" id="ftr"></footer>
+    <div class="mbar" id="mbar"></div>
+    <button type="button" class="btn float-wa" data-act="wa">WhatsApp us</button>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const note = t => `<div class="note">${t}</div>`;
+const sec = (n, inner, cls = '') => `<section class="sec ${cls}">${note(n)}${inner}</section>`;
+const ph = (label, h = 220) => `<div class="ph" style="min-height:${h}px"><span>${label}</span></div>`;
+const go = (page, label, kind = '') => `<a class="btn ${kind}" href="#/${page}">${label}</a>`;
+const act = (a, label, kind = '', data = '') => `<button type="button" class="btn ${kind}" data-act="${a}" ${data}>${label}</button>`;
+const tbc = t => `<span class="tbc">TBC${t ? ' · ' + t : ''}</span>`;
+const chips = arr => `<div class="chips">${arr.map(c => `<span class="chip"><span class="ico"></span>${c}</span>`).join('')}</div>`;
+const faq = arr => `<div class="faq">${arr.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
+const ck = arr => `<ul class="ck">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
+const dots = arr => `<ul class="dot">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
+const steps = (arr, cols) => `<div class="steps" ${cols ? `style="grid-template-columns:repeat(${cols},minmax(0,1fr))"` : ''}>${arr.map(([t, d], i) => `<div class="step"><span class="n">${String(i + 1).padStart(2, '0')}</span><h4>${t}</h4><p>${d}</p></div>`).join('')}</div>`;
+const title = (eb, h, sub, tag = 'h2') => `${eb ? `<div class="eyebrow">${eb}</div>` : ''}<${tag}>${h}</${tag}>${sub ? `<p class="sub">${sub}</p>` : ''}`;
+const band = (h, btns, sub = '') => `<div class="band"><h2>${h}</h2>${sub ? `<p class="sub" style="margin:0 auto">${sub}</p>` : ''}<div class="btns" style="justify-content:center">${btns}</div></div>`;
+const stats = arr => `<div class="stats">${arr.map(t => `<div class="stat"><b>—</b>${t}</div>`).join('')}</div>`;
+
+const S = { term: 12, pf: null };
+let current = 'home', lastForm = null;
+
+/* ---------- data ---------- */
+const WA_DEFAULT = `Hi, I'd like to book a trial session at Cureocity Fitness Hub.`;
+const TERMS = {
+  1: ['₹7,000', 'for 1 month'],
+  3: ['₹15,000', 'for 3 months · about ₹5,000 a month'],
+  6: ['₹25,000', 'for 6 months · about ₹4,167 a month'],
+  12: ['₹35,000', 'for 12 months · about ₹2,917 a month · best value'],
+};
+const TIERS = {
+  mem: { name: 'Membership', line: 'Train on your own, with a plan.', priceShort: '₹35,000 a year · or from ₹7,000 a month',
+    best: 'The easiest way in. Self-directed lifters, and anyone who wants to start now and add support later.',
+    inc: ['Fitness Assessment and your Fitness Report', 'Personalised training plan', 'Personalised nutrition plan', 'Strength, cardio and functional training areas', 'Orb support'] },
+  pt: { name: 'Personal Training', line: 'A coach beside you, every session.', priceShort: 'From ₹82,500 a year',
+    best: 'Plateaus, technique, accountability, busy schedules.',
+    inc: [`One-to-one training sessions ${tbc('how many')}`, 'Fitness Assessment and your Fitness Report', 'Workout plan and technique guidance', 'Dedicated health coach', 'Full facility access'] },
+  comp: { name: 'Comprehensive', line: 'Training, food and health, handled together.', priceShort: 'From ₹85,000 a year',
+    best: 'Weight loss, lifestyle conditions, anyone who wants the full team.',
+    inc: ['Baseline Assessment and your Health Blueprint', 'Doctor consultation', `Nutrition plan and dietitian follow-ups ${tbc('how many')}`, 'Progress tracking', 'Dedicated health coach', 'Full facility access'] },
+};
+const GOALS = ['Build muscle', 'Break a plateau / get stronger', 'Lose weight', 'Train with a health condition', 'General fitness', 'Just exploring'];
+const FORMS = {
+  trial: { title: 'Book a trial session · ₹500', intro: 'See the space, train once with a coach, and meet the team.', submit: 'Request my trial', goal: 'General fitness', thanks: 'trial session' },
+  visit: { title: 'Book a visit or trial', submit: 'Send request', thanks: 'visit' },
+  wl: { title: 'Book a weight-loss consultation', submit: 'Book my consultation', goal: 'Lose weight', thanks: 'weight-loss consultation' },
+  lc: { title: 'Book a health-first consultation', submit: 'Book my consultation', goal: false, lc: true, thanks: 'health-first consultation' },
+  baseline: { title: 'Book a Baseline Assessment', intro: 'Your full health picture, and your Health Blueprint.', submit: 'Request a slot', thanks: 'Baseline Assessment' },
+  consult: { title: 'Book a consultation', intro: 'For Comprehensive: training, food and health in one plan.', submit: 'Book my consultation', thanks: 'consultation' },
+};
+
+/* ---------- shared blocks ---------- */
+function leadForm(type, inline = false) {
+  const T = FORMS[type];
+  const lc = T.lc ? `
+    <label class="l">Conditions (tick all that apply)</label>
+    <div class="row">${['Diabetes / prediabetes', 'High BP', 'High cholesterol', 'PCOS / PCOD', 'Thyroid', 'Fatty liver', 'Other'].map(c => `<label class="opt"><input type="checkbox"> ${c}</label>`).join('')}</div>
+    <label class="l">On regular medication?</label>
+    <div class="row"><label class="opt"><input type="radio" name="med" required> Yes</label><label class="opt"><input type="radio" name="med"> No</label></div>` : '';
+  return `<form class="f lead" data-type="${type}">
+    ${inline ? `<h3>${T.title}</h3>` : `<div class="eyebrow">Form</div><h3>${T.title}</h3>`}
+    ${T.intro ? `<p class="small">${T.intro}</p>` : ''}
+    <label class="l">Name</label><input type="text" name="fullname" required placeholder="Your name">
+    <label class="l">WhatsApp number</label><input type="tel" name="phone" required placeholder="+91">
+    ${T.goal !== false ? `<label class="l">What brings you in?</label><select name="goal">${GOALS.map(g => `<option ${g === T.goal ? 'selected' : ''}>${g}</option>`).join('')}</select>` : ''}
+    ${lc}
+    <label class="l">Preferred time</label>
+    <div class="row">${['Morning', 'Midday', 'Evening'].map((t, i) => `<label class="opt"><input type="radio" name="time" ${i === 0 ? 'checked' : ''}> ${t}</label>`).join('')}</div>
+    ${T.lc ? `<label class="consent"><input type="checkbox" required> <span>I agree to Cureocity using these health details to contact me about my enquiry.</span></label>` : ''}
+    <button class="btn pri" type="submit">${T.submit}</button>
+    <p class="small" style="margin:10px 0 0">We reply on WhatsApp. ${tbc('reply time')}</p>
+  </form>`;
+}
+
+function tierCard(k, full) {
+  const T = TIERS[k];
+  let price;
+  if (k === 'mem') {
+    price = full
+      ? `<div class="term">${[1, 3, 6, 12].map(m => `<button type="button" data-term="${m}" class="${S.term === m ? 'on' : ''}">${m} mo</button>`).join('')}</div>
+         <div class="price" id="memPrice">${TERMS[S.term][0]}</div><p class="small" id="memNote">${TERMS[S.term][1]}</p>`
+      : `<div class="price">₹35,000</div><p class="small">a year · or from ₹7,000 a month</p>`;
+  } else {
+    price = `<div class="price">From ${k === 'pt' ? '₹82,500' : '₹85,000'}</div><p class="small">a year · incl. GST</p>`;
+  }
+  const cta = k === 'mem' ? act('join', 'Join Membership', 'pri') + act('trial', 'Book a trial')
+    : k === 'pt' ? act('wa', 'Talk to a coach', 'pri', `data-msg="Hi, I'd like to know about Personal Training."`)
+    : act('consult', 'Book a consultation', 'pri');
+  return `<div class="card ${k === 'mem' ? 'hl' : ''}">
+    ${k === 'mem' ? '<span class="tag">The easiest way in</span>' : '<span class="tag ghost">Upgrade</span>'}
+    <h3>${T.name}</h3><p class="sub">${T.line}</p>${price}
+    ${full ? `<p class="small"><b>Best for:</b> ${T.best}</p>${ck(T.inc)}<div class="btns">${cta}</div>` : ''}
+  </div>`;
+}
+
+const orbStrip = () => `<div class="g2 vc"><div><h3>Your plan, between sessions</h3>
+  <p class="sub">Orb, Cureocity's personal AI coach, keeps today's plan, your workout log and your meal photos with you on WhatsApp and the app.</p>${go('orb', 'Meet Orb →', 'link')}</div>
+  ${chips([`Today's plan`, 'Workout log', 'Meal photo', 'Follow-ups', 'On WhatsApp & the app'])}</div>`;
+
+/* ---------- home: three ways in ---------- */
+function starts() {
+  const card = (hl, tag, h, body, price, ctas) => `<div class="card${hl ? ' hl' : ''}"><span class="tag${hl ? '' : ' ghost'}">${tag}</span><h3>${h}</h3><p class="sub">${body}</p>${price}<div class="btns">${ctas}</div></div>`;
+  return `<div class="center"><div class="eyebrow">Start here</div><h2>Where would you like to start?</h2>
+    <p class="sub">Three ways in. Pick the one that fits you.</p></div>
+    <div class="g3 mt starts">
+      ${card(false, 'Programme · at the hub', 'Weight loss', 'Lose fat and keep muscle, with a dietitian, a trainer and a doctor on one plan built on your body composition.', '<p class="small"><b>Recommended: Comprehensive, from ₹85,000 a year</b></p>', '<a class="btn" href="#/weight-loss">Explore weight loss →</a>')}
+      ${card(true, 'Membership · Panampilly Nagar', 'Fitness Hub membership', 'Train in person with a Fitness Assessment, a plan from your Fitness Report, trainers on the floor, and Orb between sessions.', '<p class="small"><b>From ₹7,000 a month</b></p>', '<a class="btn pri" href="#/membership">Explore memberships →</a>')}
+      ${card(false, 'Anywhere · WhatsApp & the app', 'Orb, your AI health coach', `Workout and meal plans shaped around you, with photo meal logging and follow-ups. For when you're outside Kochi, or want to start from home.`, `<p class="small">${tbc('Orb pricing / access')}</p>`, `<a class="btn" href="https://orb-website-xi.vercel.app" target="_blank" rel="noopener">Start with Orb ↗</a>${go('orb', 'How Orb works with the hub', 'link')}`)}
+    </div>
+    <p class="small center mt">Not sure? ${act('wa', 'WhatsApp us', 'link', `data-msg="Hi, I'm not sure where to start. Can you help?"`)} and we'll point you the right way.</p>`;
+}
+
+/* ---------- home: the same 90 days, two ways ---------- */
+const JOURNEY = [
+  ['Day 1', 'Fill in a form. Get a locker key.', 'A Fitness Assessment: body composition, strength, mobility and posture.'],
+  ['Week 1', `A printed chart, the same as everyone else's.`, 'Your Fitness Report, and a plan built from your own numbers.'],
+  ['Every session', 'One trainer for the whole room.', 'A trainer on your technique and load. Doctors and dietitians when you need them.'],
+  ['Between visits', 'Nothing until you come back.', `Orb on WhatsApp: today's plan, meal photos, a nudge when the week slips.`],
+  ['Day 90', 'Step on the scale and guess.', 'A reassessment shows what changed, and what to change next.'],
+];
+function journey() {
+  const faces = (g, c) => `<div class="jfaces"><div class="jface gym">${g}</div><div class="jface cur" aria-hidden="true">${c}</div></div>`;
+  return `<div id="cmp" data-mode="gym"><div class="center"><div class="eyebrow">What's different</div><h2>Not the regular gym you expect.</h2>
+    <p class="sub">The same 90 days, two ways. Flip the switch to see what changes.</p>
+    <div class="flip" role="group" aria-label="Compare the first 90 days"><button type="button" data-cmp="gym" class="on" aria-pressed="true">At a regular gym</button><button type="button" data-cmp="cur" aria-pressed="false">At Cureocity</button></div></div>
+    <div class="journey">${JOURNEY.map(([w, g, c], i) => `<div class="jstep" style="--d:${i * 90}ms"><div class="when">${w}</div>${faces(g, c)}</div>`).join('')}</div>
+    <div class="jsum"><span class="jl">Working on your plan:</span>${faces('Just you.', 'A trainer, a dietitian, a doctor and a health coach when you need them, and Orb every day.')}</div>
+    <div class="btns" style="justify-content:center">${act('trial', 'See it for yourself · ₹500 trial', 'pri')}</div></div>`;
+}
+function setCmp(mode) {
+  const box = $('#cmp'); if (!box) return;
+  box.dataset.mode = mode;
+  box.querySelectorAll('[data-cmp]').forEach(b => { const on = b.dataset.cmp === mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  box.querySelectorAll('.jface').forEach(f => f.setAttribute('aria-hidden', !f.classList.contains(mode)));
+}
+let cmpIO;
+function armCmp() {
+  if (cmpIO) cmpIO.disconnect();
+  const box = $('#cmp'); if (!box || !('IntersectionObserver' in window)) return;
+  cmpIO = new IntersectionObserver(es => {
+    if (!es[0].isIntersecting) return;
+    cmpIO.disconnect();
+    setTimeout(() => { if (box.isConnected && !box.dataset.touched) setCmp('cur'); }, 1400);
+  }, { threshold: 1 });
+  cmpIO.observe(box.querySelector('.flip'));
+}
+
+/* ---------- programme page template ---------- */
+function prog(c) {
+  const T = TIERS[c.plan];
+  return [
+    sec(`§1 Hero${c.landing ? ' · ad landing page: reduced header, one CTA repeated 3×' : ''}`, `<div class="hero"><div>
+      <div class="eyebrow">${c.eb}</div><h1>${c.h1}</h1><p class="lead">${c.sub}</p>
+      <div class="btns">${act(c.cta, c.ctaLabel, 'pri')}${act('wa', 'WhatsApp us')}</div>
+      ${c.reassure ? `<p class="small"><b>${c.reassure}</b></p>` : ''}${c.chips ? chips(c.chips) : ''}
+      </div>${ph(c.img, 380)}</div>`),
+    sec('§2 The problem', `<div class="g2 vc"><h2>${c.probH}</h2><p class="lead">${c.probB}</p></div>`, 'alt'),
+    sec('§3 How we approach it', `${title('', c.howH)}<div class="mt">${steps(c.how, c.howCols)}</div>`),
+    ...(c.extra || []),
+    sec('§4 What we track', `${title('', c.trackH, c.trackSub)}<div class="mt">${stats(c.track)}</div>${c.trackNote || ''}`, 'alt'),
+    sec(`§5 Who it's for`, `<h2>Who it's for</h2><div class="g${Math.min(c.who.length, 4)} mt">${c.who.map(w => `<div class="card"><p style="margin:0">${w}</p></div>`).join('')}</div>`),
+    sec('§6 Recommended plan, with price', `<div class="g2 vc"><div><div class="eyebrow">Recommended plan</div><h2>${c.planH}</h2>${c.planSub ? `<p class="sub">${c.planSub}</p>` : ''}</div>
+      <div class="card hl"><h3>${T.name}</h3><div class="price">${T.priceShort}</div>${ck(T.inc)}<div class="btns">${act(c.cta, c.ctaLabel, 'pri')}</div>${c.planAlt ? `<p class="small">${c.planAlt}</p>` : ''}</div></div>`),
+    sec('§7 Orb', orbStrip(), 'alt tight'),
+    sec('§8 FAQ', `<h2>Questions</h2><div class="mt">${faq(c.faq)}</div>`),
+    sec(`§9 Final CTA${c.form ? ' + inline form' : ''}`, c.form
+      ? `<div class="g2 vc"><div><h2>${c.finalH}</h2><p class="lead">${c.finalSub || ''}</p><div class="btns">${act('wa', 'Or WhatsApp us')}</div></div><div class="card hl">${leadForm(c.form, true)}</div></div>`
+      : band(c.finalH, act(c.cta, c.ctaLabel, 'pri') + act('wa', 'WhatsApp us'))),
+  ].join('');
+}
+
+/* ---------- pages ---------- */
+const PAGES = {
+  home: { title: 'Home', group: 'Main', render: () => [
+    sec('§1 Hero · primary CTA = ₹500 trial · secondary = memberships', `<div class="hero"><div>
+      <div class="eyebrow">Cureocity Fitness Hub · Panampilly Nagar, Kochi</div>
+      <h1>Know your body.<br>Then train it.</h1>
+      <p class="lead">Kochi's assessment-first fitness hub. We measure how you move, what you're built of and how you live. Then we build your training and nutrition around it, with a team that stays with you inside the hub and out.</p>
+      <div class="btns">${act('trial', 'Book a trial session · ₹500', 'pri')}${go('membership', 'See memberships')}</div>
+      <p class="small">or ${act('wa', 'message us on WhatsApp', 'link')}</p>
+      <div class="proof g3">${['Assessment before every programme', 'Trainers, dietitians & doctors', 'Orb, your AI coach between visits'].map(t => `<div class="pi"><span class="ico"></span>${t}</div>`).join('')}</div>
+      </div>${ph('PHOTO · a real member training in the hub<br>+ floating card: a page of a sample Fitness Report', 440)}</div>`),
+    sec('§2 Start here · three ways in: weight loss · Fitness Hub membership · Orb health coach', starts(), 'alt'),
+    sec(`§3 What's different · interactive: the same 90 days, two ways · flips to Cureocity on its own once it's on screen, then visitors flip it themselves · real build: animate each step in turn`, journey()),
+    sec('§4 How we work · 5 steps', `${title('', 'How we work', `Five steps. One plan that's yours.`)}<div class="mt">${steps([
+      ['Assess', 'Body composition, muscle mass, body fat, strength, endurance, mobility, posture and how you move, plus your history, sleep, stress and routine.'],
+      ['Plan', 'Your Fitness Report turns the findings into training priorities, nutrition targets and milestones you can see.'],
+      ['Train', 'Structured programming set to your level. Trainers coach technique, breathing and load, one-to-one if you want it.'],
+      ['Support', 'Doctors, dietitians and health coaches join when your goal needs them. Orb keeps the plan with you.'],
+      ['Review', `Regular reassessments show what's working and what to change next.`]])}</div>
+      <div class="btns">${go('how-it-works', 'More on how we work →', 'link')}</div>`, 'alt'),
+    sec(`§5 We measure what the mirror can't · two assessments, two reports`, `${title('', `We measure what the mirror can't.`, 'Every membership starts with a Fitness Assessment and your Fitness Report: a measurable starting point, and a reason behind every exercise you do.')}
+      <div class="g2 mt">
+        <div class="card hl"><span class="tag">Included in every membership</span><h3>Fitness Assessment → Fitness Report</h3>${chips(['Body composition', 'Skeletal muscle mass', 'Body fat %', 'Strength', 'Endurance', 'Mobility', 'Posture', 'Movement quality', 'Training history', 'Recovery'])}</div>
+        <div class="card"><span class="tag ghost">Go deeper</span><h3>Baseline Assessment → Health Blueprint</h3><p class="small">Everything in the Fitness Assessment, plus:</p>${chips(['Metabolic markers*', 'Hormonal markers*', 'Nutritional status', 'Sleep', 'Stress'])}<p class="small">*where clinically appropriate. Part of Comprehensive; bookable on its own ${tbc()}</p></div>
+      </div><div class="btns">${go('membership', 'See memberships →', 'pri')}${go('assessments', 'About the Baseline Assessment →')}</div>`),
+    sec('§6 Membership · three ways to train, prices shown', `${title('', 'Choose how much support you want.', 'Every plan starts with an assessment. What changes is how many experts work on it with you.')}
+      <div class="g3 mt">${tierCard('mem')}${tierCard('pt')}${tierCard('comp')}</div><div class="btns">${go('membership', 'Compare memberships →', 'pri')}</div>`, 'alt'),
+    sec('§7 Doctor-led · new', `<div class="g2 vc">${ph(`PHOTO · a doctor reviewing a member's report, in the hub`, 360)}<div>
+      <div class="eyebrow">Doctor-led</div><h2>Doctor-led. Coach-delivered.</h2>
+      <p class="sub">Your programme is shaped with medical input, not guesswork. Doctors set the direction, especially when a health condition or a report is involved. Trainers, dietitians and health coaches carry it out with you every week.</p>
+      ${ck(['Doctor consultation and report review (Comprehensive)', 'Training intensity set to your health', 'One team working from one plan'])}
+      <p class="small mt">${tbc('how doctors are involved for Membership and PT members')}</p>
+      <div class="btns">${act('consult', 'Book a consultation', 'pri')}${go('how-it-works', 'Meet the team', 'link')}</div></div></div>`),
+    sec('§8 The team · doctors first · names & credentials TBC', `${title('', 'A team behind every member.', 'Results depend on more than exercise, so the people guiding you go beyond the training floor.')}
+      <div class="g4 mt">${[['Doctors', 'When a health condition or a report should shape your plan.'], ['Trainers', 'Technique, posture, breathing, load and progression.'], ['Dietitians', 'Food that fits your goal, your culture and your working day.'], ['Health coaches', 'Routines, habits, and the weeks when motivation drops.']]
+        .map(([t, d]) => `<div class="card">${ph('PHOTO · real team member', 150)}<h4>${t}</h4><p class="small" style="margin:0">${d}</p></div>`).join('')}</div>
+      <p class="small mt">Psychological support is also available when it's needed. ${tbc('names, photos, credentials')}</p>`, 'alt'),
+    sec('§9 The space', `<div class="g2 vc">${ph('PHOTO · the training floor, wide shot', 340)}<div>
+      <h2>A space built for serious training.</h2><p class="sub">Contemporary, and laid out around how you actually train.</p>
+      ${chips(['Strength & resistance', 'Cardio & conditioning', 'Functional training', 'Mobility & flexibility'])}
+      <p class="small">Open Monday to Saturday, 6 am – 9 pm ${tbc('hours')}</p>${go('the-hub', 'Take the tour →')}</div></div>`),
+    sec('§10 Orb', `<div class="g2 vc"><div>
+      <h2>The hub closes at 9. Your plan doesn't.</h2>
+      <p class="sub">Orb, Cureocity's personal AI coach, carries your plan home, to the office and on every trip. Check today's workout, log what you actually did, send a photo of your lunch, and get a nudge when the week slips. At your next check-in, you and your coach look at the same picture.</p>
+      ${chips([`Today's plan`, 'Workout log', 'Meal photo', 'Follow-ups', 'On WhatsApp & the app'])}${go('orb', 'Meet Orb →')}</div>
+      ${ph(`PHONE · real Orb screen on WhatsApp<br>(today's plan + a meal photo)`, 380)}</div>`, 'alt'),
+    sec('§11 Progress beyond the scale', `${title('', 'Progress you can measure, not just weigh.', 'Weight is one number. We track the ones that tell the real story.')}
+      <div class="mt">${stats(['Body composition', 'Strength', 'Endurance', 'Mobility', 'Consistency', 'Energy', 'Nutrition adherence'])}</div>`),
+    sec('§12 Working towards something specific?', `<h3>Working towards something specific?</h3>
+      <div class="g2 mt">
+        <a class="card" href="#/weight-loss"><h4>Weight loss →</h4><p class="small" style="margin:0">Lose fat, keep muscle, with a dietitian and a trainer on one plan.</p></a>
+        <a class="card" href="#/lifestyle-conditions"><h4>PCOS / PCOD, thyroid, diabetes →</h4><p class="small" style="margin:0">And other lifestyle conditions like BP, cholesterol and fatty liver. Train with a team that reads your reports.</p></a>
+      </div>`, 'alt tight'),
+    sec('§13 Member stories · publish only real, consented stories', `<h2>Member stories</h2>
+      <div class="g3 mt">${[1, 2, 3].map(() => `<div class="card dashed">${ph('PHOTO · member (with consent)', 150)}<h4>First name, age · profession</h4><p class="small">Goal · 2–3 real measured changes · one quote</p></div>`).join('')}</div>
+      <p class="small">Footnote: individual results.</p>`),
+    sec(`§14 Community · "Kochi's top 1%" is an aspiration line, not a statistic · perks are placeholders`, `<div class="band dark"><div class="g2 vc"><div>
+      <div class="eyebrow">The Cureocity community</div><h2>Join Kochi's top 1%.</h2>
+      <p class="sub">Founders, doctors, professionals and athletes who take their health as seriously as their work.</p>
+      ${chips(['Member events?', 'Group sessions?', 'Challenges?', 'Partner privileges?'])}
+      <p class="small">${tbc('what the community actually offers')}</p>
+      <div class="btns">${act('join', 'Become a member', 'pri')}${act('trial', 'Book a trial · ₹500')}</div></div>
+      <div class="g2">${[1, 2, 3, 4].map(() => ph('PHOTO · members together (with consent)', 150)).join('')}</div></div></div>`, 'alt'),
+    sec('§15 Visit', `<div class="g2 vc">${ph('MAP · Door 56, RCC Building, Panampilly Nagar', 300)}<div>
+      <h2>Come and see it for yourself.</h2>
+      <p class="sub">Door 56, RCC Building, G-355, Panampilly Nagar, Kochi 682036.<br>Monday to Saturday, 6 am – 9 pm.</p>
+      <div class="btns">${act('trial', 'Book a trial session · ₹500', 'pri')}${act('wa', 'WhatsApp us')}${go('visit', 'Get directions', 'link')}</div></div></div>`),
+    sec('§16 FAQ (5 here, the rest on /faq)', `<h2>Questions</h2><div class="mt">${faq([
+      ['Do I need to be fit to join?', 'No. First-timers, returners and experienced lifters all start with an assessment, and the plan is set to where you are.'],
+      ['What does a membership include?', 'Access to the strength, cardio and functional training areas, a Fitness Assessment with your Fitness Report, training and nutrition plans, and Orb support.'],
+      ['Can I try it first?', `Yes. A trial session is ₹500. ${tbc('adjusted against the fee if you join?')}`],
+      ['I have a health condition. Can I train here?', 'For PCOS / PCOD, thyroid, diabetes, BP, cholesterol or fatty liver, yes. See <a href="#/lifestyle-conditions">Training with a lifestyle condition</a>.'],
+      [`I'm not in Kochi. Can I still work with you?`, 'Yes, with Orb, your AI health coach on WhatsApp and the app.']])}</div>
+      <div class="btns">${go('faq', 'All questions →', 'link')}</div>`, 'alt'),
+    sec('§17 Final CTA', band('Start by knowing where you stand.', act('trial', 'Book a trial session · ₹500', 'pri') + act('wa', 'WhatsApp us'))),
+  ].join('') },
+
+  'how-it-works': { title: 'How it works', group: 'Main', render: () => [
+    sec('§1 Intro: informed fitness', `<div class="hero"><div><div class="eyebrow">How it works</div>
+      <h1>Know what to do, why you're doing it, and how it adds up.</h1>
+      <p class="lead">At Cureocity, fitness starts with understanding you, not with a membership card. Here's what happens from your first week.</p>
+      <div class="btns">${act('trial', 'Book a trial session · ₹500', 'pri')}${go('membership', 'See memberships')}</div></div>
+      ${ph('PHOTO · coach and member going through a Fitness Report', 360)}</div>`),
+    sec('§2 The 5 steps in depth', [
+      ['01 · Assess', 'Your Fitness Assessment looks at body composition, skeletal muscle mass, body fat, strength, endurance, mobility, posture and movement quality, plus your training history, routine and recovery.', 'PHOTO · assessment in progress'],
+      ['02 · Plan', `Your Fitness Report becomes your training priorities, nutrition targets and first milestones. Want the full health picture? The Baseline Assessment adds metabolic and hormonal markers where clinically appropriate, and gives you a Health Blueprint.`, 'SAMPLE · Fitness Report page'],
+      ['03 · Train', 'Structured programming set to your level: exercise choice, volume, intensity and progression. Trainers coach technique, posture, breathing, weight selection and progressive overload. Choose Personal Training for a coach in every session.', 'PHOTO · coach correcting technique'],
+      ['04 · Support', 'Dietitians, doctors, health coaches and psychological support join when your goal needs them. Orb keeps the plan with you between sessions.', 'PHOTO · dietitian with a member'],
+      ['05 · Review', `Regular reassessments and professional reviews show what's working, where progress has slowed and what to change.`, 'SAMPLE · progress over time'],
+    ].map(([t, d, p]) => `<div class="row2">${ph(p, 220)}<div><h3>${t}</h3><p class="sub">${d}</p>${t.startsWith('05') ? `<p class="small">How often? ${tbc('reassessment frequency')}</p>` : ''}</div></div>`).join('')),
+    sec('§3 The team', `${title('', 'The people behind your plan.')}<div class="g5 mt">${[['Trainers', 'Technique, load, progression'], ['Dietitians', 'Food, culture, schedule'], ['Doctors', 'Conditions and reports'], ['Health coaches', 'Habits and consistency'], ['Psychological support', 'When it is needed']]
+      .map(([t, d]) => `<div class="card">${ph('PHOTO', 120)}<h4>${t}</h4><p class="small" style="margin:0">${d}</p></div>`).join('')}</div><p class="small mt">${tbc('names, photos, credentials')}</p>`, 'alt'),
+    sec('§4 How we plan nutrition', `<div class="g2 vc"><div><h2>Food that fits your life.</h2><p class="sub">Your nutrition plan starts from what you already eat, your culture and your working day, then sets the targets your goal needs.</p></div>
+      ${chips(['Calories', 'Protein', 'Macronutrients', 'Meal timing', 'Hydration', 'Micronutrients', 'Pre-workout', 'Post-workout recovery'])}</div>`),
+    sec('§5 Training around limits (adapting the plan, not rehab)', `<div class="g2 vc"><h2>We plan around your limits.</h2><p class="lead">Tell us about past injuries, exercise limitations or health concerns. Your plan works around them. If something needs a physiotherapist or a doctor first, we'll say so honestly.</p></div>`, 'alt'),
+    sec('§6 Orb between visits', orbStrip(), 'tight'),
+    sec('§7 Reassessment', `<div class="g2 vc"><h2>We check, then adjust.</h2><p class="lead">Progress is reviewed on more than weight: body composition, strength, endurance, mobility, consistency and energy.</p></div>`, 'alt'),
+    sec('§8 CTA', band('Start with your Fitness Assessment.', act('join', 'Join Membership', 'pri') + act('trial', 'Book a trial · ₹500'))),
+  ].join('') },
+
+  assessments: { title: 'Assessments', group: 'Main', wa: `Hi, I'd like to book a Baseline Assessment.`, render: () => [
+    sec('§1 Hero', `<div class="center" style="max-width:760px;margin:0 auto"><div class="eyebrow">Assessments</div><h1>Your starting point, measured.</h1>
+      <p class="lead">Two assessments, two reports. Every member starts with the first. Go deeper with the second when your goal needs it.</p></div>`),
+    sec('§2 The two assessments side by side', `<div class="g2">
+      <div class="card hl"><span class="tag">Included in every membership</span><h3>Fitness Assessment → Fitness Report</h3>
+        <h4 class="mt">What it covers</h4>${chips(['Body composition', 'Skeletal muscle mass', 'Body fat %', 'Strength', 'Endurance', 'Mobility', 'Posture', 'Movement quality', 'Training history', 'Recovery'])}
+        <h4>Your Fitness Report</h4><p class="small">Your starting numbers, training priorities, nutrition targets and first milestones.</p>
+        <p class="small"><b>Nothing to prepare, no tests.</b> It happens in your first week. ${tbc()}</p>
+        <div class="btns">${go('membership', 'See memberships', 'pri')}</div></div>
+      <div class="card"><span class="tag ghost">Part of Comprehensive · also on its own ${tbc()}</span><h3>Baseline Assessment → Health Blueprint</h3>
+        <h4 class="mt">What it covers</h4><p class="small">Everything in the Fitness Assessment, plus:</p>${chips(['Metabolic health', 'Nutritional status', 'Sleep', 'Stress', 'Hormonal health', 'Other markers*'])}
+        <p class="small">*where clinically appropriate ${tbc('exact markers')}</p>
+        <h4>Your Health Blueprint</h4><p class="small">Goals, training priorities, nutrition strategy, lifestyle recommendations and milestones, in one plan.</p>
+        <div class="btns">${act('baseline', 'Book a Baseline Assessment', 'pri')}</div></div></div>`, 'alt'),
+    sec('§3 What each report shows you', `<div class="g2">${ph('SAMPLE PAGE · Fitness Report', 300)}${ph('SAMPLE PAGE · Health Blueprint', 300)}</div>`),
+    sec('§4 Who should book the Baseline Assessment', `<h2>Who should book the Baseline Assessment</h2><div class="g3 mt">${['Anyone working on weight loss or a lifestyle condition.', 'Members who want to know their numbers for the long run.', `People who train elsewhere and want a professional read. ${tbc('non-members?')}`].map(t => `<div class="card"><p style="margin:0">${t}</p></div>`).join('')}</div>`, 'alt'),
+    sec('§5 How each session runs · all TBC', `<h2>Before you come</h2><div class="tblw mt"><table class="tbl"><tr><th></th><th>Fitness Assessment</th><th>Baseline Assessment</th></tr>
+      <tr><td>Duration</td><td>${tbc()}</td><td>${tbc()}</td></tr><tr><td>What to wear</td><td>Training clothes</td><td>Training clothes</td></tr>
+      <tr><td>Fasting</td><td>No</td><td>${tbc('if blood tests')}</td></tr><tr><td>Price</td><td>Included in membership</td><td>${tbc('standalone price')}</td></tr></table></div>`),
+    sec('§6 FAQ', `<h2>Questions</h2><div class="mt">${faq([
+      ['Do I need the Baseline Assessment to join?', 'No. Every membership starts with the Fitness Assessment. The Baseline Assessment is there when your goal needs the deeper picture.'],
+      ['Can non-members book the Baseline Assessment?', tbc('to be confirmed')],
+      ['Do you test blood at the hub?', tbc('or are outside lab reports reviewed?')],
+      ['How often do you reassess?', tbc('reassessment frequency')]])}</div>`, 'alt'),
+    sec('§7 CTA', band('Start with your starting point.', go('membership', 'See memberships', 'pri') + act('baseline', 'Book a Baseline Assessment'))),
+  ].join('') },
+
+  membership: { title: 'Membership', group: 'Main', wa: `Hi, I'd like help choosing the right membership.`, render: () => [
+    sec('§1 Hero', `<div class="center" style="max-width:760px;margin:0 auto"><div class="eyebrow">Membership</div><h1>Choose how much support you want.</h1>
+      <p class="lead">Every membership starts with an assessment and a plan. What changes is how many experts work on it with you.</p></div>`),
+    sec('§2 Three tiers · Membership = frictionless way in (term toggle works)', `<div class="g3">${tierCard('mem', true)}${tierCard('pt', true)}${tierCard('comp', true)}</div>`, 'alt'),
+    sec('§3 Full comparison · ? = to confirm (from the old page)', `<h2>Compare plans</h2><div class="tblw mt"><table class="tbl">
+      <tr><th>Included</th><th class="c">Membership</th><th class="c">Personal Training</th><th class="c">Comprehensive</th></tr>
+      ${[['Strength, cardio & functional training areas', '✓', '✓', '✓'], ['Fitness Assessment & Fitness Report', '✓', '✓', '✓'], ['Baseline Assessment & Health Blueprint', 'add-on?', 'add-on?', '✓'],
+         ['Personalised training plan', '✓', '✓', '?'], ['Personalised nutrition plan', '✓', '?', '✓'], ['Orb support', '✓', '?', '?'], ['Technique guidance', 'floor guidance?', '✓', '?'],
+         ['One-to-one training sessions', '—', '✓ (how many?)', '—'], ['Dedicated health coach', '—', '✓', '✓'], ['Doctor consultation', '—', '—', '✓'], ['Dietitian follow-ups', '—', '—', '✓ (how many?)'],
+         ['Progress tracking', '?', '?', '✓'], ['Terms', '1 / 3 / 6 / 12 months', '12 months', '12 months']]
+        .map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(v => `<td class="c ${v.includes('?') ? 'q' : ''}">${v}</td>`).join('')}</tr>`).join('')}
+      </table></div>`),
+    sec('§4 Plan finder · 3 questions → suggested plan (interactive)', `${title('', 'Not sure which one?', 'Three questions. About 20 seconds.')}<div class="mt">${pfMarkup()}</div>`, 'alt'),
+    sec('§5 Ways to start', `<h2>Ways to start</h2><div class="g3 mt">
+      <div class="card hl"><span class="tag">Easiest</span><h3>Join Membership</h3><p class="small">No tests or appointments to arrange first. Your Fitness Assessment and Fitness Report happen in your first week.</p>${act('join', 'Join Membership', 'pri')}</div>
+      <div class="card"><h3>Trial session · ₹500</h3><p class="small">Not sure yet? See the space, train with us once, and meet the team.</p>${act('trial', 'Book a trial')}</div>
+      <div class="card"><h3>Baseline Assessment</h3><p class="small">Your full health picture and Health Blueprint, bookable on its own. ${tbc('price')}</p>${act('baseline', 'Book an assessment')}</div></div>`),
+    sec('§6 Joining privileges · proposals only, not approved', `<div class="dashed"><h3>Joining privileges ${tbc('decide which, if any')}</h3>${dots(['Trial fee adjusted against the membership if you join within 7 days', 'A complimentary reassessment at 90 days', `A partner's trial session`, 'Couple or family membership'])}<p class="small">No strike-through prices, countdowns or "SALE" banners.</p></div>`, 'alt'),
+    sec('§7 FAQ · answers TBC', `<h2>Questions</h2><div class="mt">${faq([['Is GST included?', tbc('PT and Comprehensive include GST; Membership?')], ['Can I pause or freeze?', tbc()], ['Can I upgrade from Membership to Personal Training later?', tbc()], ['What is the cancellation and refund policy?', tbc()], ['How many PT sessions a week?', tbc()]])}</div>`),
+    sec('§8 CTA', band('Ready when you are.', act('join', 'Join Membership', 'pri') + act('trial', 'Book a trial · ₹500') + act('wa', 'WhatsApp us'))),
+  ].join('') },
+
+  programmes: { title: 'Programmes', group: 'Programmes', render: () => [
+    sec('§1 Hero', `<div class="center" style="max-width:760px;margin:0 auto"><div class="eyebrow">Programmes</div><h1>Pick the goal closest to yours.</h1><p class="lead">Every programme starts with an assessment and uses the same team and the same plans.</p></div>`),
+    sec('§2 Train (core audience)', `<h3>Train</h3><div class="g2 mt">${[['body-transformation', 'Body Transformation', 'Build muscle on a plan made from your numbers.'], ['strength-performance', 'Strength & Performance', 'Break a plateau. Strength, conditioning and performance.']]
+      .map(([k, t, d]) => `<a class="card" href="#/${k}">${ph('PHOTO', 150)}<h3>${t} →</h3><p class="small" style="margin:0">${d}</p></a>`).join('')}</div>`, 'alt'),
+    sec('§3 Specific goals (secondary audiences)', `<h3>Specific goals</h3><div class="g2 mt">${[['weight-loss', 'Weight Loss', 'Lose fat, keep muscle, with a dietitian and a trainer on one plan.'], ['lifestyle-conditions', 'Lifestyle Conditions', 'Diabetes, BP, cholesterol, PCOS / PCOD, thyroid or fatty liver.']]
+      .map(([k, t, d]) => `<a class="card" href="#/${k}">${ph('PHOTO', 150)}<h3>${t} →</h3><p class="small" style="margin:0">${d}</p></a>`).join('')}</div>`),
+  ].join('') },
+
+  'body-transformation': { title: 'Body Transformation', group: 'Programmes', render: () => prog({
+    eb: 'Body Transformation · Cureocity Fitness Hub', h1: 'Build muscle on a plan made from your numbers.',
+    sub: 'Hypertrophy training, progressive overload and nutrition built around your body composition, with a coach checking your form and your progress.',
+    cta: 'trial', ctaLabel: 'Book a trial session · ₹500', img: 'PHOTO · member lifting, coach spotting', chips: ['Fitness Report', 'Progressive overload', 'Nutrition targets'],
+    probH: 'Why gains stall', probB: 'Random workouts, too little protein and no real progression. Most plateaus come from what nobody planned.',
+    howH: 'How we programme', how: [['Assess', 'Fitness Assessment: muscle mass, body fat, strength and movement.'], ['Programme', 'Hypertrophy and strength blocks with progressive overload.'], ['Coach', 'Technique, load selection and breathing.'], ['Eat', 'Energy intake, protein and meal timing.'], ['Recover', 'Recovery-focused sessions, so you can keep progressing.']],
+    trackH: 'What we track', track: ['Skeletal muscle mass', 'Body fat %', 'Strength numbers', 'Consistency'],
+    who: ['You train regularly but your physique has stopped changing.', 'You want to build muscle without guesswork.', 'You are starting out and want it done properly.'],
+    plan: 'pt', planH: 'A coach in every session', planSub: 'Personal Training gets you there fastest.', planAlt: 'Training on your own? Membership, from ₹7,000 a month, includes your Fitness Report and training and nutrition plans.',
+    faq: [['Do I need to be experienced?', 'No. Your plan starts from your Fitness Assessment, wherever you are now.'], ['How soon will I see changes?', 'It depends on your starting point and consistency. We set milestones after your assessment and measure them.'], ['Can I train on my own?', 'Yes. Choose Membership and follow your plan, with trainers on the floor for guidance.']],
+    finalH: 'Start with your numbers.' }) },
+
+  'strength-performance': { title: 'Strength & Performance', group: 'Programmes', render: () => prog({
+    eb: 'Strength & Performance · Cureocity Fitness Hub', h1: `Stuck at the same numbers? Let's find out why.`,
+    sub: 'For experienced lifters and athletes. We assess strength, mobility and movement quality, then programme the next level of strength, conditioning and performance.',
+    cta: 'trial', ctaLabel: 'Book a trial session · ₹500', img: 'PHOTO · athlete conditioning session', chips: ['Movement quality', 'Strength', 'Conditioning'],
+    probH: 'The plateau problem', probB: `When you've trained for years, more effort stops working. The answer is usually in what's limiting you: mobility, movement quality, recovery or programming.`,
+    howH: 'How we programme', how: [['Assess', 'Strength, endurance, mobility, posture, movement quality and recovery capacity.'], ['Build strength', 'Strength development with planned progression.'], ['Condition', 'Athletic conditioning for your sport.'], ['Stabilise', 'Stability and balance work.'], ['Recover', 'Recovery-focused sessions and regular reviews.']],
+    extra: [sec('§3b Strength for the long run (40+)', `<div class="g2 vc"><div><h2>Strength for the long run.</h2><p class="sub">For members over 40: strength, mobility, cardiovascular capacity and balance, for healthy ageing and long-term independence.</p></div>${ph('PHOTO · 40+ member training', 240)}</div>`)],
+    trackH: 'What we track', track: ['Strength numbers', 'Endurance', 'Mobility', 'Movement quality', 'Consistency'],
+    who: ['Experienced lifters at a plateau.', 'Athletes who need conditioning, not a bodybuilding split.', 'Members over 40 who want to stay strong and mobile.'],
+    plan: 'pt', planH: 'Built for one-to-one coaching', planSub: 'Personal Training: a coach in every session.',
+    faq: [['Do you train athletes for specific sports?', 'Yes: athletic conditioning built around your sport.'], ['I train elsewhere. Can I just get assessed?', `You can book a Baseline Assessment on its own. ${tbc('non-members?')}`]],
+    finalH: 'Find out what is holding you back.' }) },
+
+  'weight-loss': { title: 'Weight Loss', group: 'Programmes', landing: true, cta: 'wl', ctaLabel: 'Book a consultation', wa: `Hi, I'm interested in the weight-loss programme. Can we talk?`, render: () => prog({
+    landing: true, eb: 'Weight-loss programme · Cureocity Fitness Hub, Kochi', h1: 'Lose the fat. Keep the muscle. Keep the result.',
+    sub: 'A weight-loss programme built on your body composition, your food and your week, with a dietitian, a trainer and Orb working from the same plan.',
+    cta: 'wl', ctaLabel: 'Book a weight-loss consultation', img: 'PHOTO · member training with a coach<br>(no scales, tape measures or before/after shots)', chips: ['Body-composition tracking', 'Dietitian follow-ups', 'Doctor consultation'],
+    probH: 'If the weight came back, the plan was the problem.', probB: 'Crash diets cut calories and muscle together. The scale drops, your energy drops with it, and the weight returns. We plan for fat loss you can live with: sustainable calorie management, enough protein, strength training that protects muscle, and habits that survive a busy week.',
+    howH: 'How the programme works', how: [['Find your real starting point', 'A Baseline Assessment, a doctor consultation and relevant markers where clinically appropriate. The results become your Health Blueprint.'], ['Food that fits your life', 'Your dietitian builds the plan from what you already eat at home, your culture, your schedule and your preferences.'], ['Train to keep your muscle', 'Strength and conditioning planned for fat loss with muscle preservation.'], ['Stay on track every day', 'Send a meal photo to Orb on WhatsApp. Your health coach checks in when the week slips.'], [`Review what's working`, 'Reassessments track fat lost and muscle kept, not just kilos.']],
+    trackH: 'We count more than kilos.', track: ['Body fat %', 'Muscle mass', 'Strength', 'Energy', 'Consistency', 'Nutrition adherence'],
+    who: [`You've tried diets and the results didn't stay.`, 'You want to lose fat without losing strength.', 'You work long hours, travel, or eat out often.', 'You have PCOS / PCOD, thyroid or another condition alongside. <a href="#/lifestyle-conditions">Lifestyle Conditions →</a>'],
+    plan: 'comp', planH: 'The plan we recommend for weight loss', planAlt: 'Prefer to start lighter? Membership, from ₹7,000 a month, includes a Fitness Assessment and Fitness Report, training and nutrition plans, and Orb support.',
+    faq: [['How much will I lose, and how fast?', `That depends on your starting point, your health and your consistency. After the assessment we set realistic milestones and track them with you. We don't promise kilos by a date.`], ['Will I have to give up the food I like?', 'No. Your plan starts from the food you already eat and adjusts portions, balance and timing.'], ['Will I lose muscle?', 'Protecting muscle is the point of the strength work and the protein targets, and we measure it at every reassessment.'], ['I have PCOS / PCOD or a thyroid condition.', 'Then your plan starts with a doctor consultation. See <a href="#/lifestyle-conditions">Training with a lifestyle condition</a>.'], ['I travel a lot.', 'Orb keeps your plan and meal logging with you, and your coach follows up remotely.']],
+    finalH: 'Start from your real starting point.', finalSub: `Tell us a little about you. We'll reply on WhatsApp.`, form: 'wl' }) },
+
+  'lifestyle-conditions': { title: 'Lifestyle Conditions', group: 'Programmes', landing: true, cta: 'lc', ctaLabel: 'Book a consultation', wa: `Hi, I'm managing a health condition and want to start training safely. Can we talk?`, render: () => prog({
+    landing: true, eb: 'Health-first training · Cureocity Fitness Hub, Kochi', h1: 'Diabetes, BP, thyroid? Train with a team that reads your reports.',
+    sub: 'For people managing diabetes, blood pressure, cholesterol, PCOS / PCOD, thyroid or fatty liver, often more than one at once. A doctor consultation, a dietitian and trainers who work from the same picture of your health.',
+    reassure: `We work alongside your own doctor. We don't replace your treatment or change your medication.`,
+    cta: 'lc', ctaLabel: 'Book a health-first consultation', img: 'PHOTO · doctor or dietitian reviewing a plan with a member, in the hub<br>(no hospital imagery)',
+    probH: 'Most gyms train the body. Few look at the reports.', probB: 'With diabetes, high BP or a thyroid condition, generic workouts and diet charts leave you unsure what is safe, what helps and what to avoid. With two or three conditions at once, advice from different places rarely adds up. Here, your training, food and health are planned together by one team.',
+    howH: 'How it works', howCols: 4, how: [['Doctor consultation first', 'Your history, current medication and recent reports.'], ['A Baseline Assessment', 'Body composition, strength, mobility and relevant metabolic markers where clinically appropriate.'], ['One plan across conditions', 'Your Health Blueprint brings training, nutrition and lifestyle into one set of priorities.'], ['Training at the right intensity', 'Exercise choice, intensity and progression set to your health. We plan around old injuries.'], ['Food planned around your health', 'A dietitian plan and regular follow-ups.'], ['Support between visits', 'A health coach for habits, and Orb to keep workouts, meals and reports in one place.'], ['Reviewed regularly', `Reassessments and professional reviews show what's working.`]],
+    extra: [sec('§3b Conditions we work with + honesty line', `<h2>Conditions we work with</h2>${chips(['Diabetes & prediabetes', 'High blood pressure', 'High cholesterol', 'PCOS / PCOD', 'Thyroid conditions', 'Fatty liver', 'Combinations of these'])}
+      <div class="dashed mt"><p style="margin:0"><b>Need physiotherapy, cardiac rehabilitation or care after surgery?</b> Tell us. We'll be honest about whether we're the right place, and help you find the right specialist first.</p></div>`, 'alt')],
+    trackH: 'What we track', track: ['Strength', 'Body composition', 'Energy', 'Consistency', 'Nutrition adherence'], trackNote: `<p class="small mt">Health markers are reviewed with the doctor where relevant. ${tbc('tests at the hub, or outside reports?')}</p>`,
+    who: ['You manage one or more lifestyle conditions.', 'You want to exercise but are not sure what is safe.', 'You want training, food and health advice that adds up.'],
+    plan: 'comp', planH: 'Recommended: Comprehensive', planSub: `Doctor, dietitian, coach and trainers in one plan. ${tbc('required for members on medication?')}`,
+    faq: [['Is it safe for me to exercise?', `For most people, the right kind of exercise is part of managing these conditions, but "right" depends on you. That's why we start with a doctor consultation and set intensity from there.`], ['Will you change my medication?', 'No. Medication decisions stay with your treating doctor. With your permission, we can share your progress with them.'], ['I have more than one condition.', `That's common, and it's what this programme is built for: one plan, one team.`], ['What should I bring?', `Your recent reports and your current prescription. ${tbc('further tests?')}`], ['Can I just train on my own?', 'You can join on Membership, but with a health condition we recommend the doctor and dietitian support that comes with Comprehensive.']],
+    finalH: 'Start with a conversation, not a workout.', finalSub: 'A few details help us prepare. Health details are only used to contact you about your enquiry.', form: 'lc' }) },
+
+  'the-hub': { title: 'The Hub', group: 'Main', render: () => [
+    sec('§1 Hero', `<div class="eyebrow">The Hub · Panampilly Nagar, Kochi</div><h1>Inside the hub</h1><p class="lead">Contemporary spaces, laid out around how you actually train.</p><div class="mt">${ph('PHOTO · wide shot of the hub', 420)}</div>`),
+    sec('§2 The zones', `<h2>Four zones</h2><div class="g4 mt">${[['Strength & resistance', 'Free weights and resistance training.'], ['Cardio & conditioning', 'Warm-ups and longer cardio sessions.'], ['Functional training', 'Movement-based work in your plan.'], ['Mobility & flexibility', 'Mobility, stretching and recovery sessions.']]
+      .map(([t, d]) => `<div class="card">${ph('PHOTO · zone', 150)}<h4>${t}</h4><p class="small" style="margin:0">${d}</p></div>`).join('')}</div>`, 'alt'),
+    sec('§3 Hub tour video (exists on the old page)', `<div class="ph" style="min-height:380px"><span>▶ VIDEO · Hub tour</span></div>`),
+    sec('§4 Amenities · all TBC', `<h2>Amenities ${tbc('confirm each')}</h2>${chips(['Parking?', 'Showers?', 'Lockers?', 'Changing rooms?', 'Steam / sauna?', 'Recovery tools?', 'Female trainers?'])}`, 'alt'),
+    sec('§5 Hours & getting here', `<div class="g2"><div class="card"><h3>Hours</h3><p>Monday to Saturday · 6 am – 9 pm<br>Closed on Sunday ${tbc('final?')}</p></div><div class="card"><h3>Getting here</h3><p>Door 56, RCC Building, G-355, Panampilly Nagar, Kochi 682036</p>${go('visit', 'Directions →', 'link')}</div></div>`),
+    sec('§6 CTA', band('See it at your usual training time.', act('trial', 'Book a trial session · ₹500', 'pri') + act('wa', 'WhatsApp us'))),
+  ].join('') },
+
+  orb: { title: 'Orb', group: 'Main', render: () => [
+    sec('§1 Hero', `<div class="hero"><div><div class="eyebrow">Orb by Cureocity</div><h1>Your coach, between sessions.</h1>
+      <p class="lead">Orb, Cureocity's personal AI coach, keeps your plan with you at home, at work and when you travel.</p>
+      <div class="btns"><a class="btn pri" href="https://orb-website-xi.vercel.app" target="_blank" rel="noopener">Visit the Orb website ↗</a></div></div>
+      ${ph('PHONE · real Orb screens', 420)}</div>`),
+    sec('§2 What members use it for', `<h2>What members use it for</h2><div class="g5 mt">${[[`Today's plan`, 'See the workout for today.'], ['Workout log', 'Record what you actually did.'], ['Meal photo', 'Send a photo of your meal.'], ['Follow-ups', 'A nudge when the week slips.'], ['Progress', 'Look back with your coach.']]
+      .map(([t, d]) => `<div class="card"><span class="ico"></span><h4 style="margin-top:10px">${t}</h4><p class="small" style="margin:0">${d}</p></div>`).join('')}</div>`, 'alt'),
+    sec('§3 WhatsApp and the app', `<div class="g2"><div class="card"><h3>On WhatsApp</h3><p class="small">Chat, send a voice note or a meal photo.</p>${ph('SCREEN · WhatsApp chat', 200)}</div><div class="card"><h3>In the app</h3><p class="small">Your plan, logs and progress. ${tbc('Android only?')}</p>${ph('SCREEN · app', 200)}</div></div>`),
+    sec('§4 CTA', band('Orb comes with every membership.', go('membership', 'See memberships', 'pri') + act('trial', 'Book a trial · ₹500'))),
+  ].join('') },
+
+  visit: { title: 'Visit', group: 'Main', wa: `Hi, I'd like to visit the hub. What times are available?`, render: () => [
+    sec('§1 Location, hours, contact', `<div class="eyebrow">Visit</div><h1>Visit the hub</h1>
+      <div class="g2 mt">${ph('MAP · Google Maps pin, Door 56, RCC Building', 360)}<div>
+        <h3>Cureocity Fitness Hub</h3><p>Door 56, RCC Building, G-355<br>Panampilly Nagar, Kochi, Ernakulam, Kerala 682036</p>
+        <p class="small">Look for the RCC Building and Door 56. The map pin may show our shorter name, Cureocity.</p>
+        <h4 class="mt">Hours</h4><p>Monday to Saturday · 6 am – 9 pm · Closed on Sunday</p>
+        <h4>Contact</h4><p>+91 89218 46821</p>
+        <div class="btns">${act('stub', 'Get directions', 'pri', `data-msg="Opens Google Maps at the hub's pin"`)}${act('wa', 'WhatsApp us')}${act('call', 'Call')}</div>
+        <p class="small">Parking, drop-off and step-free entry ${tbc()}</p></div></div>`),
+    sec('§2 Form + the note for families and NRIs', `<div class="g2 vc"><div><h2>Book a visit or a trial</h2><p class="lead">Booking for a parent, or messaging from abroad? Give your preferred time in India.</p></div><div class="card hl">${leadForm('visit', true)}</div></div>`, 'alt'),
+  ].join('') },
+
+  faq: { title: 'FAQ', group: 'Main', render: () => [
+    sec('§1 All questions, grouped', `<h1>Questions</h1>
+      <h3 class="mt2">Membership & prices</h3>${faq([['What does a membership include?', 'Access to the training areas, a Fitness Assessment with your Fitness Report, training and nutrition plans, and Orb support.'], ['Can I try it first?', 'Yes. A trial session is ₹500.'], ['Is GST included?', tbc()]])}
+      <h3 class="mt2">Assessments</h3>${faq([['What is the difference between the Fitness Assessment and the Baseline Assessment?', 'The Fitness Assessment comes with every membership and gives you a Fitness Report. The Baseline Assessment goes deeper, with metabolic and hormonal markers where clinically appropriate, and gives you a Health Blueprint.']])}
+      <h3 class="mt2">Programmes & health</h3>${faq([['I have a health condition. Can I train here?', 'For lifestyle conditions, yes. See Lifestyle Conditions.'], ['Do you offer physiotherapy or rehab?', `No. If you need it, we'll help you find the right specialist first.`]])}
+      <h3 class="mt2">Orb & training away from the hub</h3>${faq([['What if I travel or miss a session?', 'Orb keeps your plan with you on WhatsApp and the app, so you can train wherever you are and log it.'], [`I'm not in Kochi. Can I still work with you?`, 'Yes, with Orb, your AI health coach on WhatsApp and the app.']])}
+      <h3 class="mt2">Visiting</h3>${faq([['When are you open?', 'Monday to Saturday, 6 am – 9 pm. Closed on Sunday.'], ['Where do I park?', tbc()]])}`),
+  ].join('') },
+
+  thanks: { title: 'Thank-you page', group: 'Conversion', render: () => {
+    const T = FORMS[(lastForm || {}).type] || FORMS.trial;
+    const nm = (lastForm || {}).name;
+    return [
+      sec('Thank-you page · shown after any form', `<div class="center" style="max-width:680px;margin:0 auto"><div class="eyebrow">Request received</div>
+        <h1>Thanks${nm ? ', ' + esc(nm) : ''}.</h1>
+        <p class="lead">We'll message you on WhatsApp ${tbc('within X minutes')} during opening hours to confirm your ${T.thanks}.</p>
+        <div class="btns" style="justify-content:center">${act('wa', 'WhatsApp us now', 'pri')}${go('visit', 'Get directions')}${go('home', 'Back to home', 'link')}</div></div>`),
+      sec('What happens next', `<div class="g3">${[['1 · We message you', 'Two time slots on WhatsApp, and a reminder the day before.'], ['2 · You visit', 'A tour, a session with a coach, and a quick look at what the Fitness Assessment measures.'], ['3 · You decide', 'We suggest one plan, with the price and what is included.']]
+        .map(([t, d]) => `<div class="card"><h4>${t}</h4><p class="small" style="margin:0">${d}</p></div>`).join('')}</div>
+        <div class="dashed mt"><b>What to bring:</b> training clothes, a water bottle${(lastForm || {}).type === 'lc' ? ', recent reports and your current prescription' : ''}.</div>`, 'alt'),
+    ].join('');
+  } },
+
+  sitemap: { title: 'Sitemap (prototype)', group: 'Conversion', render: () => {
+    const groups = {};
+    Object.entries(PAGES).forEach(([k, p]) => { if (k !== 'sitemap') (groups[p.group] = groups[p.group] || []).push([k, p]); });
+    const desc = { Main: 'Full header and navigation', Programmes: 'Core pages use the full header; weight loss and lifestyle are ad landing pages', Conversion: 'Screens reached after a form' };
+    return sec('Prototype overview, not a site page', `<h1>Sitemap</h1><p class="sub">Click any page. Modals not listed here: trial booking, consultation, Baseline Assessment, Join Membership, and the WhatsApp message preview.</p>
+      ${Object.entries(groups).map(([g, list]) => `<h3 class="mt">${g}</h3><p class="small">${desc[g] || ''}</p><div class="sm">${list.map(([k, p]) => `<a href="#/${k}">${p.title}<small>${p.landing ? 'Ad landing page' : '/' + (k === 'home' ? '' : k)}</small></a>`).join('')}</div>`).join('')}`);
+  } },
+};
+
+/* ---------- plan finder ---------- */
+function pfMarkup() {
+  const Q = [['q1', 'Do you already train regularly?', ['Yes', 'Getting back into it', 'New to training']],
+             ['q2', 'Do you want a coach with you in every session?', ['Yes', 'Sometimes', 'No, I prefer to train on my own']],
+             ['q3', 'Is food or a health condition part of your goal?', ['Weight loss', 'A health condition', 'No, mainly training']]];
+  return `<div class="g2"><form class="pf" id="pf">${Q.map(([n, l, opts], i) => `<fieldset><legend>${i + 1}. ${l}</legend>${opts.map(o => `<label class="opt"><input type="radio" name="${n}" value="${o}"> ${o}</label>`).join('')}</fieldset>`).join('')}</form>
+    <div id="pfres" class="pfres"><p class="small" style="margin:0">Answer the three questions to see the plan we'd suggest.</p></div></div>`;
+}
+function pfUpdate() {
+  const f = $('#pf'); if (!f) return;
+  const v = n => (f.querySelector(`input[name=${n}]:checked`) || {}).value;
+  const a1 = v('q1'), a2 = v('q2'), a3 = v('q3');
+  const done = [a1, a2, a3].filter(Boolean).length;
+  if (done < 3) { $('#pfres').innerHTML = `<p class="small" style="margin:0">${done} of 3 answered…</p>`; return; }
+  const tier = a3 !== 'No, mainly training' ? 'comp' : a2 === 'Yes' ? 'pt' : 'mem';
+  S.pf = { a1, a2, a3, tier };
+  const T = TIERS[tier];
+  const cta = tier === 'mem' ? act('join', 'Join Membership', 'pri') : tier === 'pt' ? act('trial', 'Book a trial', 'pri') : act('consult', 'Book a consultation', 'pri');
+  $('#pfres').innerHTML = `<span class="tag">We'd suggest</span><h3>${T.name}</h3><p class="sub">${T.line}</p><div class="price" style="font-size:22px">${T.priceShort}</div>${ck(T.inc.slice(0, 4))}
+    ${tier === 'mem' && a2 === 'Sometimes' ? '<p class="small mt">You can add Personal Training sessions later.</p>' : ''}
+    ${a1 === 'New to training' ? '<p class="small mt">New to training? A trial session is a good first step.</p>' : ''}
+    <div class="btns">${cta}${act('pfwa', 'Send this to us on WhatsApp')}</div>`;
+}
+const pfMessage = () => { const p = S.pf || {}; return `Hi, I used the plan finder. Training now: ${p.a1}. Coach every session: ${p.a2}. Goal: ${p.a3}. Suggested plan: ${(TIERS[p.tier] || {}).name}. Can we talk?`; };
+
+/* ---------- modals ---------- */
+function openModal(html) { $('#mbox').innerHTML = `<button type="button" class="x" data-close aria-label="Close">×</button>` + html; $('#modal').classList.add('on'); const i = $('#mbox input'); if (i) i.focus(); }
+function closeModal() { $('#modal').classList.remove('on'); }
+function waModal(msg) {
+  openModal(`<div class="eyebrow">Prototype · WhatsApp</div><h3>This opens WhatsApp with a ready message</h3><div class="msg">${esc(msg)}</div>
+    <p class="small">To: Cureocity Fitness Hub · +91 89218 46821. On the live site this opens WhatsApp (app or web) with the message filled in. The person only taps Send.</p>
+    <div class="btns"><button type="button" class="btn pri" data-close>OK</button></div>`);
+}
+function joinModal() {
+  const [p, t] = TERMS[S.term];
+  openModal(`<div class="eyebrow">Join Membership · the frictionless way in</div><h3>${p} <span class="small">${t}</span></h3>
+    <div class="term">${[1, 3, 6, 12].map(m => `<button type="button" data-term="${m}" class="${S.term === m ? 'on' : ''}">${m} mo</button>`).join('')}</div>
+    ${ck(['Fitness Assessment and your Fitness Report in week one', 'Training and nutrition plans', 'Strength, cardio and functional training areas', 'Orb support'])}
+    <p class="small mt">No tests, no consultation needed first.</p>
+    <div class="btns">${act('pay', 'Pay & join online', 'pri')}${act('wa', 'Join on WhatsApp', '', `data-msg="Hi, I'd like to join the ${S.term}-month Membership."`)}</div>
+    <p class="small">${tbc('Q4 · can people pay online?')}</p>`);
+}
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2600); }
+function setTerm(m) {
+  S.term = m;
+  document.querySelectorAll('.term button').forEach(b => b.classList.toggle('on', +b.dataset.term === m));
+  if ($('#memPrice')) { $('#memPrice').textContent = TERMS[m][0]; $('#memNote').textContent = TERMS[m][1]; }
+  if ($('#modal').classList.contains('on') && $('#mbox .term')) joinModal();
+}
+
+function handle(a, el) {
+  switch (a) {
+    case 'trial': case 'consult': case 'wl': case 'lc': case 'baseline': case 'visit': openModal(leadForm(a)); break;
+    case 'join': joinModal(); break;
+    case 'wa': waModal(el.dataset.msg || (PAGES[current] || {}).wa || WA_DEFAULT); break;
+    case 'pfwa': waModal(pfMessage()); break;
+    case 'call': toast('On a phone this calls +91 89218 46821'); break;
+    case 'pay': toast('Online payment is an open question (Q4 in the plan)'); break;
+    case 'stub': toast(el.dataset.msg || 'Not part of this wireframe'); break;
+  }
+}
+
+/* ---------- chrome: header, menu, footer, bottom bar ---------- */
+const PROG = ['programmes', 'body-transformation', 'strength-performance', 'weight-loss', 'lifestyle-conditions'];
+function header(p) {
+  if (p.landing) return `<a class="logo" href="#/home">CUREOCITY FITNESS HUB</a><span class="lp-tag">${p.title} · ad landing page</span>
+    <div class="hdr-cta">${act('wa', 'WhatsApp', 'sm hide-m')}${act(p.cta, p.ctaLabel, 'pri sm hide-m')}</div>`;
+  const on = k => current === k ? 'on' : '';
+  return `<a class="logo" href="#/home">CUREOCITY FITNESS HUB</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/how-it-works" class="${on('how-it-works')}">How it works</a>
+      <a href="#/membership" class="${on('membership')}">Membership</a>
+      <div class="dd ${PROG.includes(current) ? 'on' : ''}"><button type="button" aria-haspopup="true">Programmes ▾</button>
+        <div class="ddm"><div><h6>Train</h6><a href="#/body-transformation">Body Transformation</a><a href="#/strength-performance">Strength &amp; Performance</a></div>
+        <div><h6>Specific goals</h6><a href="#/weight-loss">Weight Loss</a><a href="#/lifestyle-conditions">Lifestyle Conditions</a></div>
+        <div style="grid-column:1/-1;border-top:1px solid var(--soft2);padding-top:8px"><a href="#/programmes">All programmes →</a></div></div></div>
+      <a href="#/the-hub" class="${on('the-hub')}">The Hub</a>
+      <a href="#/orb" class="${on('orb')}">Orb</a>
+      <a href="#/visit" class="${on('visit')}">Visit</a>
+    </nav>
+    <div class="hdr-cta">${act('trial', 'Book a trial', 'pri sm hide-m')}<button type="button" class="burger" id="burger" aria-controls="mmenu">Menu</button></div>`;
+}
+const mmenu = () => `<a href="#/how-it-works">How it works</a><a href="#/assessments">Assessments</a><a href="#/membership">Membership</a><a href="#/programmes">Programmes</a>
+  <a class="subl" href="#/body-transformation">Body Transformation</a><a class="subl" href="#/strength-performance">Strength &amp; Performance</a><a class="subl" href="#/weight-loss">Weight Loss</a><a class="subl" href="#/lifestyle-conditions">Lifestyle Conditions</a>
+  <a href="#/the-hub">The Hub</a><a href="#/orb">Orb</a><a href="#/visit">Visit</a><a href="#/faq">FAQ</a>${act('trial', 'Book a trial session · ₹500', 'pri')}`;
+const footer = () => `<div class="g4">
+  <div><span class="logo" style="display:inline-block;margin-bottom:12px">CUREOCITY FITNESS HUB</span>
+    <p class="small">Door 56, RCC Building, G-355<br>Panampilly Nagar, Kochi 682036</p><p class="small">Mon–Sat · 6 am – 9 pm · Closed Sunday</p><p class="small">+91 89218 46821</p></div>
+  <div><h6>Explore</h6><a href="#/how-it-works">How it works</a><a href="#/assessments">Assessments</a><a href="#/membership">Membership</a><a href="#/the-hub">The Hub</a><a href="#/orb">Orb</a><a href="#/visit">Visit</a><a href="#/faq">FAQ</a></div>
+  <div><h6>Programmes</h6><a href="#/body-transformation">Body Transformation</a><a href="#/strength-performance">Strength &amp; Performance</a><a href="#/weight-loss">Weight Loss</a><a href="#/lifestyle-conditions">Lifestyle Conditions</a></div>
+  <div><h6>Cureocity</h6><a href="https://orb-website-xi.vercel.app" target="_blank" rel="noopener">Orb by Cureocity ↗</a><a href="#" data-act="stub">Privacy policy</a><a href="#" data-act="stub">Terms of use</a><a href="#" data-act="stub">Cancellation &amp; refunds</a></div>
+  </div><div class="fine"><span>Programmes support, and do not replace, treatment from your own doctor.</span><span>Part of Cureocity · © 2026</span></div>`;
+
+/* ---------- router ---------- */
+function render() {
+  const key = (location.hash.replace(/^#\/?/, '') || 'home').split('?')[0];
+  current = PAGES[key] ? key : 'home';
+  const p = PAGES[current];
+  closeModal();
+  $('#mmenu').classList.remove('open');
+  $('#hdr').innerHTML = header(p);
+  $('#mmenu').innerHTML = mmenu();
+  $('#main').innerHTML = p.render();
+  armCmp();
+  $('#ftr').innerHTML = footer();
+  $('#mbar').innerHTML = act('wa', 'WhatsApp') + act('call', 'Call') + (p.landing ? act(p.cta, 'Book', 'pri') : act('trial', 'Book trial', 'pri'));
+  $('#jump').value = current;
+  document.title = `${p.title} · Cureocity Fitness Hub wireframe`;
+  window.scrollTo(0, 0);
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-close]') || e.target.id === 'modal') { closeModal(); return; }
+  const v = e.target.closest('[data-view]');
+  if (v) { const mob = v.dataset.view === 'mobile'; $('#frame').classList.toggle('mobile', mob); document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('on', b === v)); localStorage.setItem('wf-view', v.dataset.view); return; }
+  const tb = e.target.closest('.term button'); if (tb) { setTerm(+tb.dataset.term); return; }
+  const cb = e.target.closest('[data-cmp]'); if (cb) { $('#cmp').dataset.touched = '1'; setCmp(cb.dataset.cmp); return; }
+  const a = e.target.closest('[data-act]'); if (a) { e.preventDefault(); handle(a.dataset.act, a); return; }
+  if (e.target.closest('#burger')) { $('#mmenu').classList.toggle('open'); window.scrollTo(0, 0); return; }
+  const ddb = e.target.closest('.dd>button'); if (ddb) { ddb.parentElement.classList.toggle('open'); return; }
+  if (!e.target.closest('.dd')) document.querySelectorAll('.dd.open').forEach(d => d.classList.remove('open'));
+});
+document.addEventListener('submit', e => {
+  const f = e.target.closest('form.lead'); if (!f) return;
+  e.preventDefault();
+  lastForm = { type: f.dataset.type, name: f.querySelector('[name=fullname]').value.trim().split(/\s+/)[0] };
+  if (location.hash === '#/thanks') render(); else location.hash = '#/thanks';
+});
+document.addEventListener('change', e => { if (e.target.closest('#pf')) pfUpdate(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+$('#jump').innerHTML = Object.entries(PAGES).map(([k, p]) => `<option value="${k}">${p.title}</option>`).join('');
+$('#jump').addEventListener('change', e => { location.hash = '#/' + e.target.value; });
+$('#notesT').addEventListener('change', e => { document.body.classList.toggle('nonotes', !e.target.checked); localStorage.setItem('wf-notes', e.target.checked ? '1' : '0'); });
+const setToolH = () => document.documentElement.style.setProperty('--toolh', $('#tool').offsetHeight + 'px');
+window.addEventListener('resize', setToolH);
+window.addEventListener('hashchange', render);
+
+if (localStorage.getItem('wf-notes') === '0') { $('#notesT').checked = false; document.body.classList.add('nonotes'); }
+if (localStorage.getItem('wf-view') === 'mobile') document.querySelector('[data-view=mobile]').click();
+setToolH();
+render();
+</script>
+</body>
+</html>

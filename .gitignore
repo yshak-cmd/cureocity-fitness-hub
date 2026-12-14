@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Deployment link and local env: each developer links their own copy with `vercel link`
+site/.vercel/
+.vercel/
+.env*
+
+# Kept out of the repo: video renders, raw and unused photos, design-review screenshots
+exports/
+placeholder-photos-raw/
+unused-web-images/
+source-images/
+.impeccable/review/
+.impeccable/hook.cache.json
+
+# map-animation working files
+map-animation/node_modules/
+map-animation/package-lock.json
+map-animation/frames/
+map-animation/sheet.jpg
+map-animation/*.mp4
+
+# Python
+__pycache__/
+*.pyc

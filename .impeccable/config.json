@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-04T19:26:28.346Z",
+        "reason": "Brand-pinned face: Cureocity's existing Orb brochure, Orb website and deck all use Manrope + Inter (PRODUCT.md Brand Commitments; memory orb-brochure-style)"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "site/assets/css/site.css"
+        ],
+        "createdAt": "2026-12-07T17:15:09.010Z",
+        "reason": "agent: the only gradient text in site.css is the moving 'working' shimmer on the baseline story's AI pill line (.bj-say) and the active collect card's subline (.bj-c.act), a status animation from the user's 'generating feel' brief with a Thinking… reference; not headings or metrics, and stopped under reduced motion"
+      }
+    ]
+  }
+}

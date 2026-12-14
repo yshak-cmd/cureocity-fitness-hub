@@ -1,0 +1,4 @@
+{
+  "prompt": "[3D render of the Cureocity Fitness Hub building supplied by the user (chat attachment, 7 Dec 2026). Background, ground and cast shadow removed (OpenCV grabCut), then folded slightly about its front corner (left side up 0.091 px/px, right side up 0.072 px/px) so its ground edges match the near-you map camera (elevation 20deg, azimuth 40deg) drawn by tools/nearby.py. Original: source-images/hub-3d-render-supplied.webp]",
+  "createdAt": "2026-12-07T23:55:00.000Z"
+}

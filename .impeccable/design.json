@@ -1,0 +1,674 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T00:00:00Z",
+  "title": "Design System: Cureocity Fitness Hub",
+  "extensions": {
+    "colorMeta": {
+      "rose": {
+        "role": "primary",
+        "displayName": "Cureocity Rose",
+        "canonical": "#E0505A",
+        "tonalRamp": [
+          "#3D1014",
+          "#6B1C23",
+          "#9A2833",
+          "#B9333F",
+          "#C7414C",
+          "#E0505A",
+          "#F2A9AE",
+          "#FCEBEC"
+        ]
+      },
+      "rose-fill": {
+        "role": "primary",
+        "displayName": "Rose Fill",
+        "canonical": "#C7414C",
+        "tonalRamp": [
+          "#3D1014",
+          "#6B1C23",
+          "#9A2833",
+          "#B9333F",
+          "#C7414C",
+          "#E0505A",
+          "#F2A9AE",
+          "#FCEBEC"
+        ]
+      },
+      "rose-ink": {
+        "role": "primary",
+        "displayName": "Rose Ink",
+        "canonical": "#B9333F",
+        "tonalRamp": [
+          "#3D1014",
+          "#6B1C23",
+          "#9A2833",
+          "#B9333F",
+          "#C7414C",
+          "#E0505A",
+          "#F2A9AE",
+          "#FCEBEC"
+        ]
+      },
+      "rose-soft": {
+        "role": "primary",
+        "displayName": "Rose Mist",
+        "canonical": "#FCEBEC",
+        "tonalRamp": [
+          "#3D1014",
+          "#6B1C23",
+          "#9A2833",
+          "#B9333F",
+          "#C7414C",
+          "#E0505A",
+          "#F2A9AE",
+          "#FCEBEC"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Kochi Night",
+        "canonical": "#0E0E10",
+        "tonalRamp": [
+          "#0E0E10",
+          "#18181B",
+          "#232327",
+          "#34343A",
+          "#4A4A51",
+          "#6A6A72",
+          "#A2A2A9",
+          "#E6E6E8"
+        ]
+      },
+      "night-2": {
+        "role": "neutral",
+        "displayName": "Plate Night",
+        "canonical": "#18181B",
+        "tonalRamp": [
+          "#0E0E10",
+          "#18181B",
+          "#232327",
+          "#34343A",
+          "#4A4A51",
+          "#6A6A72",
+          "#A2A2A9",
+          "#E6E6E8"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#C9C9CD",
+          "#D8D8D6",
+          "#E9E9E7",
+          "#EAEAE8",
+          "#F4F4F3",
+          "#FAFAF9",
+          "#FDFDFD",
+          "#FFFFFF"
+        ]
+      },
+      "stone": {
+        "role": "neutral",
+        "displayName": "Stone",
+        "canonical": "#F4F4F3",
+        "tonalRamp": [
+          "#8E8E8B",
+          "#B3B3B0",
+          "#D3D3D1",
+          "#E2E2E0",
+          "#EAEAE8",
+          "#F4F4F3",
+          "#F9F9F8",
+          "#FDFDFC"
+        ]
+      },
+      "stone-2": {
+        "role": "neutral",
+        "displayName": "Stone Deep",
+        "canonical": "#EAEAE8",
+        "tonalRamp": [
+          "#8E8E8B",
+          "#B3B3B0",
+          "#D3D3D1",
+          "#E2E2E0",
+          "#EAEAE8",
+          "#F4F4F3",
+          "#F9F9F8",
+          "#FDFDFC"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#141416",
+        "tonalRamp": [
+          "#141416",
+          "#2B2B30",
+          "#34343A",
+          "#4A4A51",
+          "#6A6A72",
+          "#8B8B93",
+          "#BDBDC2",
+          "#E9E9EB"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink Quiet",
+        "canonical": "#2B2B30",
+        "tonalRamp": [
+          "#141416",
+          "#2B2B30",
+          "#34343A",
+          "#4A4A51",
+          "#6A6A72",
+          "#8B8B93",
+          "#BDBDC2",
+          "#E9E9EB"
+        ]
+      },
+      "grey": {
+        "role": "neutral",
+        "displayName": "Report Grey",
+        "canonical": "#5E5E66",
+        "tonalRamp": [
+          "#16161A",
+          "#2A2A2F",
+          "#3F3F45",
+          "#5E5E66",
+          "#7A7A82",
+          "#9B9BA2",
+          "#C3C3C8",
+          "#EDEDEF"
+        ]
+      },
+      "grey-2": {
+        "role": "neutral",
+        "displayName": "Soft Grey",
+        "canonical": "#8B8B93",
+        "tonalRamp": [
+          "#16161A",
+          "#2A2A2F",
+          "#3F3F45",
+          "#5E5E66",
+          "#7A7A82",
+          "#9B9BA2",
+          "#C3C3C8",
+          "#EDEDEF"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(20, 20, 22, .10)"
+      },
+      "line-2": {
+        "role": "neutral",
+        "displayName": "Stroke",
+        "canonical": "rgba(20, 20, 22, .18)"
+      },
+      "line-d": {
+        "role": "neutral",
+        "displayName": "Night Hairline",
+        "canonical": "rgba(255, 255, 255, .14)"
+      },
+      "on-d": {
+        "role": "neutral",
+        "displayName": "On Night",
+        "canonical": "rgba(255, 255, 255, .92)"
+      },
+      "on-d-2": {
+        "role": "neutral",
+        "displayName": "On Night Quiet",
+        "canonical": "rgba(255, 255, 255, .66)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero and final-call headline, one per page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heads."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and sub-section heads."
+      },
+      "title-sm": {
+        "displayName": "Title Sm",
+        "purpose": "Small card heads."
+      },
+      "reading": {
+        "displayName": "Reading",
+        "purpose": "Every measurement and price, tabular, with Inter units at about half size."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The paragraph under a headline, max 60ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running copy in grey, max 62ch."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Captions and secondary notes."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Meta lines, field labels and tags, sentence case."
+      }
+    },
+    "shadows": [
+      {
+        "name": "ring",
+        "value": "0 0 0 1px rgba(20,20,22,.10)",
+        "purpose": "Resting outline of every paper card; replaces borders."
+      },
+      {
+        "name": "hover-lift",
+        "value": "0 0 0 1px rgba(20,20,22,.18), 0 26px 50px -30px rgba(14,14,16,.35)",
+        "purpose": "Linked cards on hover, with a -3px translate."
+      },
+      {
+        "name": "floating-card",
+        "value": "0 30px 60px -30px rgba(0,0,0,.7)",
+        "purpose": "Frosted Fitness Report card over the hero photo."
+      },
+      {
+        "name": "menu",
+        "value": "0 24px 60px -20px rgba(14,14,16,.35), 0 0 0 1px rgba(20,20,22,.10)",
+        "purpose": "Programmes dropdown."
+      },
+      {
+        "name": "popover",
+        "value": "0 20px 40px -16px rgba(0,0,0,.5)",
+        "purpose": "Hotspot pop-ups, toast, map pin, mobile action bar."
+      },
+      {
+        "name": "form-card",
+        "value": "0 0 0 1px rgba(20,20,22,.10), 0 30px 60px -40px rgba(14,14,16,.4)",
+        "purpose": "Inline form cards."
+      },
+      {
+        "name": "focus-field",
+        "value": "0 0 0 4px rgba(20,20,22,.08)",
+        "purpose": "Field focus halo with ink border."
+      },
+      {
+        "name": "measure-halo",
+        "value": "0 0 0 4px rgba(224,80,90,.25)",
+        "purpose": "Halo around rose reading dots."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Exponential ease-out for every state transition and reveal."
+      },
+      {
+        "name": "ease-io",
+        "value": "cubic-bezier(.65, 0, .35, 1)",
+        "purpose": "The handle's one-time glide in the regular-gym compare box (to 40%, 58% and back to 50%, 0.75–0.95s a leg)."
+      },
+      {
+        "name": "exposure",
+        "value": "2.6s ease, brightness .35 to 1, scale 1.07 to 1",
+        "purpose": "Hero poster exposes up on load, before the film fades in."
+      },
+      {
+        "name": "rise",
+        "value": "1.2s ease, 18px rise with 6px blur, staggered .12/.22/.3s",
+        "purpose": "Hero copy entrance; on Home the two caps lines rise out of their masks (ln-up, 1.2s, 100ms apart), then the two pills."
+      },
+      {
+        "name": "film-to-card",
+        "value": "scroll-mapped over 300vh: the film shrinks in the first 38% (cubic in-out), the paragraph lights word by word at 34–68%, the logo fades in with it and the spec rows rise in at 50% (0.7–0.9s ease, 80ms apart); each shot slides sideways by a per-shot table so its subject sits in the card",
+        "purpose": "Home's opening: the hero film scales and clips into one card in the centre, with the hub's paragraph on its left and the hub's one-line logo level with it on its right."
+      },
+      {
+        "name": "ping",
+        "value": "2.4s ease infinite, scale .6 to 2.4",
+        "purpose": "Live rings on rose reading dots."
+      },
+      {
+        "name": "count-up",
+        "value": "1.6s exponential ease-out after 700ms",
+        "purpose": "Big readings count up when revealed."
+      },
+      {
+        "name": "baseline-story",
+        "value": "scroll-mapped over 720vh, eased toward the scroll (0.14 per frame): headings cross-fade 28px (.45s/.9s); cards rise 18px as they arrive; the scan crosses the member over 10.5% of the scroll; the cards shrink and fly each into its slot on the AI pill over 7% (each slot pops in as its card lands) while a ring round the orb fills through connecting, prioritising and preparing; the priority rows stand in collected order, then slide into priority order after 1.3s (.9s) and take their tags 120ms apart from 2.1s; each glow sweep (11% and 6%) rises up the silhouette with a sine fade; the member flies into the plan photo over 7.5% (cubic in-out) as the card gathers round them and stays as its photo (no swap, so nothing blinks as it lands)",
+        "purpose": "Start with a clear baseline: collect, connect, prioritise, then Your plan, with the member in the middle."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all durations .001ms; no autoplay; no pin",
+        "purpose": "Reduced motion: everything instant; the film stage does not pin (poster hero, paragraph and logo side by side); the baseline does not pin and stacks complete, its orb, spinner and shimmer still; the assessment film and closing loop stay on their posters; the floors do not pin and load no film; the numbers show their final figures; the team ring stands complete and still; the near-you map stands complete."
+      },
+      {
+        "name": "film-fade",
+        "value": "opacity 0 to 1, 1.4s ease, on the video's playing event",
+        "purpose": "Hero film (the user's refined 37 s film; per-shot phone crop) over its poster; plays only on screen and in a visible tab; no pause control (user's call), reduced motion keeps the poster; the film drifts and darkens as the hero scrolls away."
+      },
+      {
+        "name": "loop-fade",
+        "value": "opacity 0 to .82, 1.2s ease; loads within 120px of viewport",
+        "purpose": "Closing band and other on-screen-only muted loops."
+      },
+      {
+        "name": "player-open",
+        "value": "scrim opacity .45s; panel opacity .45s + translateY(18px) scale(.98) to none over .7s ease",
+        "purpose": "Story player dialog entrance."
+      },
+      {
+        "name": "chapter-progress",
+        "value": "scaleX(--p) per animation frame while playing",
+        "purpose": "2px rose bar under each assessment chapter tracks playback."
+      },
+      {
+        "name": "story-zoom",
+        "value": "scale 1.05 over 1.2s ease",
+        "purpose": "Story card image on hover."
+      },
+      {
+        "name": "floor-lift",
+        "value": "scroll-mapped over 520vh, eased toward the scroll (0.14 per frame), nothing else on the films (no head, index or pause pill): each floor's clip opens upward (inset from the top), its picture settles from 24vh below and 1.12 scale; the floor beneath dims to 62% and drifts up; the name rolls with a per-line fade",
+        "purpose": "The hub, floor by floor: each floor rises over the last like a lift."
+      },
+      {
+        "name": "team-ring",
+        "value": "scroll-mapped over 460vh, eased toward the scroll (0.14 per frame): five steps of 15%; each circle pops in where it stands from 0.2 scale over .7s with an overshoot (cubic-bezier(.34,1.56,.64,1)), the newest grows 1.12× and turns ink, earlier ones stay white at full strength; once all five are in, the ring, names and all, turns on its own at one turn in 48s while on screen (each one counter-turns to stay upright)",
+        "purpose": "One team. One picture of you. (after skydive.com): the professionals come in one at a time, Doctor first, each named beside its icon, then the whole ring turns."
+      },
+      {
+        "name": "number-count",
+        "value": "each hairline draws in from the left over 1.1s, 90ms apart; its figure and label rise 14px and fade in 160ms later; each figure counts up over 1.7s (exponential ease-out)",
+        "purpose": "The hub in numbers: one row of six figures under hairlines draws in and counts up once when it comes into view."
+      },
+      {
+        "name": "weight-drop",
+        "value": "once, when 55% of the weight loss card is in view (only if it started below the fold): after .25s the amber line draws over 1.4s, the hollow ring at its end pops at 1.55s, and \"32\" counts up from 0 over 1.6s (cubic in-out)",
+        "purpose": "Your best starts here: \"↓ 32 lbs\" under a small amber line that runs level, drops and levels again, as the user's reference (8 Dec); its example footnote was removed at the user's ask (8 Dec)."
+      },
+      {
+        "name": "orb-thread",
+        "value": "after the Orb website's hero, while the Orb card is at least 30% on screen (paused otherwise): a message leaves the phone from 0.3 scale and 8px blur as the phone lights (a soft blue glow, 1.1s), and the thread climbs (1.05s); Orb types for 1.2s before it answers; the member's messages hold 1.9s, Orb's 2.6s, and the five-message script loops after 1.2s; older ones scale to .97/.94, dim to .92/.62 and blur, and leave when they reach the card's top (two at most on wide screens)",
+        "purpose": "Your best starts here: a conversation with Orb rises out of the member's phone on the Orb card (the user, 7 Dec night)."
+      },
+      {
+        "name": "compare-in",
+        "value": "once, when 45% of the compare box is in view (only if it started below the fold): the gym's straight pop-ups pop in with an overshoot, .15s + .13s apart; the Cureocity cards rise 12px either side of the member, .5s + .14s apart; at 2.3s the handle glides 50 → 40 → 58 → 50 (cubic in-out) unless the visitor has touched it",
+        "purpose": "(Removed from Home on 8 Dec.) Not the regular gym you expect: show the two sides and that the handle moves, then hand it over."
+      },
+      {
+        "name": "doctor-open",
+        "value": "once, when 20% of the portraits are in view: each opens upwards (clip-path inset 22% → 0, 1.3s) as its photo settles from 1.14 to 1 (1.6s), the second .14s later; then they drift apart with the scroll (up to 18px and -28px); hover zooms a portrait to 1.035",
+        "purpose": "Built by doctors: the Orb site's portraits of our two medical directors."
+      },
+      {
+        "name": "orb-cards-in",
+        "value": "once, when 25% of the three Orb cards are in view (only if they started below the fold): each card rises 24px and fades in over .7–1s, .12s apart",
+        "purpose": "The hub closes at 9: bring the three cards in one by one."
+      },
+      {
+        "name": "team-pills",
+        "value": "once, when 40% of the team photo is in view (only if it started below the fold): each pill rises 10px from 0.92 scale over .8s (ease-out), .25s + .16s apart",
+        "purpose": "One health ecosystem (was One team. One picture of you.): name each professional on the photo, one by one."
+      },
+      {
+        "name": "data-float",
+        "value": "after the pills (.95s + .18s apart) each glass data card rises 10px from 0.92 scale over .9s; then it drifts 7px up and back (7s ease-in-out, alternate, staggered); the heart-rate dot pulses (1.4s), its trace sweeps across (2.8s linear) and the figure ticks between 138 and 148 every 1.6s while on screen",
+        "purpose": "One health ecosystem: the member's own numbers floating round her, alive but quiet."
+      },
+      {
+        "name": "glass-hover",
+        "value": "mouse only: a glass data card lifts to 1.045 and tilts up to ~8° toward the pointer (.45–.5s ease-out), a 9em white light follows the pointer and the rim brightens; a pill lifts to 1.07 and turns its icon -12°; reduced motion keeps only the light and rim",
+        "purpose": "One health ecosystem: make the floating numbers and team pills feel touchable."
+      },
+      {
+        "name": "numbers-drift",
+        "value": "a single row moves left at about 32px a second while on screen (three copies, seamless loop), holding still under a mouse; the figure nearest the middle eases to ink over .8s, the rest pale grey",
+        "purpose": "The hub in numbers as a logo-strip: one figure at a time reads, the ends fade out."
+      },
+      {
+        "name": "billing-switch",
+        "value": "the ink thumb slides .55s (ease-out); the leaving price fades in .2s and drops 10px, the arriving one rises into place over .55s after .08s",
+        "purpose": "Plans and prices: swap Monthly and Yearly without a jump."
+      },
+      {
+        "name": "town-rise",
+        "value": "once, when 30% of the map is in view: the clay hub rises first, then each building scales up from its base over 1s (ease-out), delayed 0.12s plus its distance from the hub / 1700 (up to about 0.7s); shadows fade in over 1.2s after 0.5s; pins fade and drop 10px 0.5s after their building; the hub's rose ripple repeats every 2.8s",
+        "purpose": "We’re near you.: the town rises round the hub, then the places people know are named."
+      },
+      {
+        "name": "wall-drift",
+        "value": "each row of the member wall slides sideways with the page, up to 5.4% of the width, alternate rows opposite, eased (a .09 lerp a frame); the words hold their places; the photos open from the words outward (opacity and .9 scale, 70ms a step) the first time the wall is in view",
+        "purpose": "Join Kochi's top 1%: a wall that moves without the words drifting away. Still under reduced motion."
+      },
+      {
+        "name": "wall-focus",
+        "value": "hovering a story lifts its name pill (opacity, 8px rise, .5s ease-out), zooms its photo 7% over .9s and greys every other photo (.5s)",
+        "purpose": "One member at a time; the click opens their film."
+      },
+      {
+        "name": "final-rise",
+        "value": "the last section's words, then the person, rise 22px and fade in once in view (.7–1.3s ease-out, the person .2s later)",
+        "purpose": "Home's last ask arrives calmly."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "nav",
+        "value": "1080px"
+      },
+      {
+        "name": "grid-collapse",
+        "value": "960px"
+      },
+      {
+        "name": "split-collapse",
+        "value": "900px"
+      },
+      {
+        "name": "proof-2x2",
+        "value": "860px"
+      },
+      {
+        "name": "mobile",
+        "value": "760px"
+      },
+      {
+        "name": "sheet",
+        "value": "640px"
+      },
+      {
+        "name": "phone",
+        "value": "560px"
+      },
+      {
+        "name": "roles-one",
+        "value": "520px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Ink pill for the main action on light grounds.",
+      "html": "<button class=\"ds-btn ds-btn-ink\">Book your first session <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ":host{--night:#0E0E10;--ink:#141416;--ink-2:#2B2B30;--grey:#5E5E66;--grey-2:#8B8B93;--stone:#F4F4F3;--paper:#FFFFFF;--line:rgba(20,20,22,.10);--line-2:rgba(20,20,22,.18);--line-d:rgba(255,255,255,.14);--rose:#E0505A;--rose-fill:#C7414C;--rose-ink:#B9333F;--rose-soft:#FCEBEC;--ease:cubic-bezier(.16,1,.3,1)} .ds-btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;border:1px solid transparent;font:500 15.5px/1 Inter,system-ui,sans-serif;letter-spacing:-.003em;cursor:pointer;transition:background-color .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease)} .ds-btn svg{transition:transform .3s var(--ease)} .ds-btn:hover svg{transform:translateX(3px)} .ds-btn:active{transform:scale(.98)} .ds-btn:focus-visible{outline:2px solid var(--rose);outline-offset:3px} .ds-btn-ink{background:var(--ink);color:#fff} .ds-btn-ink:hover{background:#34343A}"
+    },
+    {
+      "name": "White Button",
+      "kind": "button",
+      "refersTo": "button-white",
+      "description": "White pill for the main action over night photos.",
+      "html": "<div class=\"ds-night\"><button class=\"ds-btn ds-btn-white\">Book your first session</button></div>",
+      "css": ":host{--night:#0E0E10;--ink:#141416;--ink-2:#2B2B30;--grey:#5E5E66;--grey-2:#8B8B93;--stone:#F4F4F3;--paper:#FFFFFF;--line:rgba(20,20,22,.10);--line-2:rgba(20,20,22,.18);--line-d:rgba(255,255,255,.14);--rose:#E0505A;--rose-fill:#C7414C;--rose-ink:#B9333F;--rose-soft:#FCEBEC;--ease:cubic-bezier(.16,1,.3,1)} .ds-night{background:var(--night);padding:24px;border-radius:20px} .ds-btn{display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;border:0;font:500 15.5px/1 Inter,system-ui,sans-serif;cursor:pointer;transition:background-color .25s var(--ease),transform .25s var(--ease)} .ds-btn:active{transform:scale(.98)} .ds-btn:focus-visible{outline:2px solid var(--rose);outline-offset:3px} .ds-btn-white{background:#fff;color:var(--ink)} .ds-btn-white:hover{background:#E9E9E7}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Hairline pill for the secondary action.",
+      "html": "<button class=\"ds-btn-line\">See memberships</button>",
+      "css": ":host{--night:#0E0E10;--ink:#141416;--ink-2:#2B2B30;--grey:#5E5E66;--grey-2:#8B8B93;--stone:#F4F4F3;--paper:#FFFFFF;--line:rgba(20,20,22,.10);--line-2:rgba(20,20,22,.18);--line-d:rgba(255,255,255,.14);--rose:#E0505A;--rose-fill:#C7414C;--rose-ink:#B9333F;--rose-soft:#FCEBEC;--ease:cubic-bezier(.16,1,.3,1)} .ds-btn-line{display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--ink);font:500 15.5px/1 Inter,system-ui,sans-serif;cursor:pointer;transition:border-color .25s var(--ease)} .ds-btn-line:hover{border-color:var(--ink)} .ds-btn-line:focus-visible{outline:2px solid var(--rose);outline-offset:3px}"
+    },
+    {
+      "name": "Tags and To-confirm note",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Stone tag for neutral labels; rose tag and note only for Sample, Placeholder and To confirm.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-tag\">Membership</span><span class=\"ds-tag ds-tag-rose\">Sample page</span><span class=\"ds-tbc\">To confirm: Orb pricing</span></div>",
+      "css": ":host{--night:#0E0E10;--ink:#141416;--ink-2:#2B2B30;--grey:#5E5E66;--grey-2:#8B8B93;--stone:#F4F4F3;--paper:#FFFFFF;--line:rgba(20,20,22,.10);--line-2:rgba(20,20,22,.18);--line-d:rgba(255,255,255,.14);--rose:#E0505A;--rose-fill:#C7414C;--rose-ink:#B9333F;--rose-soft:#FCEBEC;--ease:cubic-bezier(.16,1,.3,1)} .ds-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap} .ds-tag{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;font:500 12.5px/1 Inter,system-ui,sans-serif;letter-spacing:.01em;background:var(--stone);color:var(--ink-2)} .ds-tag-rose{background:var(--rose-soft);color:var(--rose-ink)} .ds-tbc{display:inline-flex;font:500 12.5px/1.35 Inter,system-ui,sans-serif;color:var(--rose-ink);background:var(--rose-soft);padding:3px 9px;border-radius:6px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "52px field with label above; ink focus, rose-ink error.",
+      "html": "<label class=\"ds-fld\"><span>WhatsApp number</span><input class=\"ds-input\" type=\"tel\" placeholder=\"+91 98765 43210\"></label>",
+      "css": ":host{--night:#0E0E10;--ink:#141416;--ink-2:#2B2B30;--grey:#5E5E66;--grey-2:#8B8B93;--stone:#F4F4F3;--paper:#FFFFFF;--line:rgba(20,20,22,.10);--line-2:rgba(20,20,22,.18);--line-d:rgba(255,255,255,.14);--rose:#E0505A;--rose-fill:#C7414C;--rose-ink:#B9333F;--rose-soft:#FCEBEC;--ease:cubic-bezier(.16,1,.3,1)} .ds-fld{display:grid;gap:8px;max-width:360px} .ds-fld span{font:500 14px Inter,system-ui,sans-serif;color:var(--ink-2)} .ds-input{height:52px;padding:0 16px;border-radius:12px;border:1px solid var(--line-2);background:#fff;font:400 16px Inter,system-ui,sans-serif;color:var(--ink);transition:border-color .2s var(--ease),box-shadow .2s var(--ease)} .ds-input:hover{border-color:rgba(20,20,22,.34)} .ds-input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px rgba(20,20,22,.08)}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Transparent header after the Orb site: one-line lockup, a glass capsule of links with a sliding indicator, and a solid Get in touch pill (white over dark, ink over light). Each part takes the tone of what is under it; phones frost the bar off the film.",
+      "html": "<nav class=\"ds-hdr\"><b class=\"ds-logo\">Cureocity <span>Fitness Hub</span></b><a href=\"#\" aria-current=\"page\">How it works</a><a href=\"#\">Membership</a><a href=\"#\">The Hub</a><a href=\"#\" class=\"ds-cta\">Book your first session</a></nav>",
+      "css": ":host{--night:#0E0E10;--ink:#141416;--ink-2:#2B2B30;--grey:#5E5E66;--grey-2:#8B8B93;--stone:#F4F4F3;--paper:#FFFFFF;--line:rgba(20,20,22,.10);--line-2:rgba(20,20,22,.18);--line-d:rgba(255,255,255,.14);--rose:#E0505A;--rose-fill:#C7414C;--rose-ink:#B9333F;--rose-soft:#FCEBEC;--ease:cubic-bezier(.16,1,.3,1)} .ds-hdr{display:flex;align-items:center;gap:4px;height:72px;padding:0 24px;background:rgba(255,255,255,.92);box-shadow:0 1px 0 var(--line);font:500 14.5px Inter,system-ui,sans-serif;color:var(--ink)} .ds-logo{font:600 18px Manrope,system-ui,sans-serif;margin-right:auto} .ds-logo span{font-weight:500;font-size:15px;padding-left:12px;margin-left:8px;border-left:1px solid currentColor} .ds-hdr a{height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;text-decoration:none;color:inherit;transition:background-color .2s var(--ease)} .ds-hdr a:hover{background:rgba(20,20,22,.06)} .ds-hdr a[aria-current=page]{box-shadow:inset 0 -1.5px 0 currentColor;border-radius:0} .ds-hdr a:focus-visible{outline:2px solid var(--rose);outline-offset:3px} .ds-hdr .ds-cta{background:var(--ink);color:#fff;padding:0 18px;margin-left:16px} .ds-hdr .ds-cta:hover{background:#34343A}"
+    },
+    {
+      "name": "Price Card",
+      "kind": "card",
+      "refersTo": "card-price-highlight",
+      "description": "Near-white plan card on stone (28px corners): name, one line, price with two short lines beside it, one full-width button, inclusions with line icons, a quiet first-session link. The highlighted one has a soft blue, amber and rose glow behind its top half and an ink button; the others a light button over a hairline. One Monthly / Yearly switch sits above the set.",
+      "html": "<div class=\"ds-pc\"><span class=\"ds-glow\"></span><h3>Membership</h3><p class=\"ds-l\">Train on your own, with a plan.</p><p class=\"ds-pr\"><b>₹35,000</b><span>a year<br>about ₹2,917 a month</span></p><span class=\"ds-btn\">Join Membership</span><ul><li>Fitness Assessment and your Fitness Report</li><li>Personalised training plan</li></ul><p class=\"ds-ft\">Not sure yet? <u>Book your first session</u></p></div>",
+      "css": ":host{--night:#0E0E10;--ink:#141416;--ink-2:#2B2B30;--grey:#5E5E66;--grey-2:#8B8B93;--stone:#F4F4F3;--paper:#FFFFFF;--line:rgba(20,20,22,.10);--line-2:rgba(20,20,22,.18);--line-d:rgba(255,255,255,.14);--rose:#E0505A;--rose-fill:#C7414C;--rose-ink:#B9333F;--rose-soft:#FCEBEC;--ease:cubic-bezier(.16,1,.3,1)} .ds-pc{position:relative;isolation:isolate;overflow:hidden;width:320px;padding:28px;border-radius:28px;background:#FCFCFC;color:var(--ink);font:400 15px/1.4 Inter,system-ui,sans-serif;box-shadow:0 0 0 1px rgba(20,20,22,.06),0 28px 56px -34px rgba(20,20,22,.32)} .ds-glow{position:absolute;z-index:-1;left:-10%;right:-10%;top:-5%;height:62%;filter:blur(22px);background:radial-gradient(58% 30% at 48% 6%,rgba(104,138,255,.9),transparent 72%),radial-gradient(72% 30% at 50% 56%,#FFC264,transparent 74%),radial-gradient(34% 30% at 100% 74%,rgba(240,84,88,.95),transparent 70%)} .ds-pc h3{margin:0;font:600 21px/1.2 Manrope,sans-serif;letter-spacing:-.02em} .ds-l{margin:6px 0 0;color:var(--ink-2);font-size:14.5px} .ds-pr{display:flex;align-items:center;gap:12px;margin:22px 0 0} .ds-pr b{font:600 44px/1 Manrope,sans-serif;letter-spacing:-.035em} .ds-pr span{font-size:14px;line-height:1.32;color:var(--ink-2)} .ds-btn{display:grid;place-items:center;height:50px;margin-top:24px;border-radius:999px;background:linear-gradient(#2E2E33,#141416);color:#fff;font-weight:500} .ds-pc ul{margin:24px 0 0;padding-left:18px;display:grid;gap:10px} .ds-ft{margin:22px 0 0;color:var(--grey);font-size:14.5px}"
+    },
+    {
+      "name": "Fitness Report Card",
+      "kind": "custom",
+      "refersTo": "report-card",
+      "description": "Frosted sample report over a night photo: labelled tabular readings with rose live dot.",
+      "html": "<div class=\"ds-bg\"><div class=\"ds-report\"><div class=\"ds-rh\"><b>Fitness Report</b><span>Sample</span></div><div class=\"ds-rr\"><span>Body fat</span><b>22.4<small>%</small></b></div><div class=\"ds-rr\"><span>Skeletal muscle</span><b>31.8<small>kg</small></b></div><div class=\"ds-lv\"><i></i>Your starting point, measured in week one</div></div></div>",
+      "css": ":host{--night:#0E0E10;--ink:#141416;--ink-2:#2B2B30;--grey:#5E5E66;--grey-2:#8B8B93;--stone:#F4F4F3;--paper:#FFFFFF;--line:rgba(20,20,22,.10);--line-2:rgba(20,20,22,.18);--line-d:rgba(255,255,255,.14);--rose:#E0505A;--rose-fill:#C7414C;--rose-ink:#B9333F;--rose-soft:#FCEBEC;--ease:cubic-bezier(.16,1,.3,1)} .ds-bg{background:linear-gradient(135deg,#3a2614,#0E0E10);padding:28px;border-radius:20px} .ds-report{max-width:320px;border-radius:18px;padding:18px;color:#fff;background:rgba(22,22,25,.46);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(20px) saturate(140%);box-shadow:0 30px 60px -30px rgba(0,0,0,.7);font-family:Inter,system-ui,sans-serif} .ds-rh{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line-d)} .ds-rh b{font:500 15px Manrope,system-ui,sans-serif} .ds-rh span{font:500 11px/1 Inter;padding:5px 8px;border-radius:999px;background:rgba(255,255,255,.1)} .ds-rr{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line-d)} .ds-rr span{font-size:13px;color:rgba(255,255,255,.7)} .ds-rr b{font:500 26px/1 Manrope,system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums} .ds-rr small{font:500 13px Inter;color:rgba(255,255,255,.62);margin-left:3px} .ds-lv{display:flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,.58);padding-top:10px} .ds-lv i{width:6px;height:6px;border-radius:50%;background:var(--rose)}"
+    },
+    {
+      "name": "Regular-gym Compare",
+      "kind": "custom",
+      "refersTo": "compare-card",
+      "description": "(Removed from Home on 8 Dec; code kept, unused.) On white, one centred box about 63% of the screen wide (16:9, 16–24px corners, wide soft shadow), two photos: a regular gym in black and white on the left with straight glass pills (a dark × and the problem) in two rows above the heads and below the feet, a Cureocity member in the centre on the right with white cards either side of him; a 2px white divider with a round glass handle is dragged between them. Pills and cards are sized in em off a container-unit font size.",
+      "html": "<div class=\"ds-vs\"><div class=\"ds-cur\"><span class=\"ds-card\"><i class=\"ds-ok\">✓</i><span>Baseline Assessment<small>Done</small></span></span></div><div class=\"ds-gym\"><span class=\"ds-pop\"><i>×</i>No assessment</span></div><span class=\"ds-bar\"><b>‹ ›</b></span></div>",
+      "css": ":host{--night:#0E0E10;--ink:#141416;--ink-2:#2B2B30;--grey:#5E5E66;--grey-2:#8B8B93;--stone:#F4F4F3;--paper:#FFFFFF;--line:rgba(20,20,22,.10);--line-2:rgba(20,20,22,.18);--line-d:rgba(255,255,255,.14);--rose:#E0505A;--rose-fill:#C7414C;--rose-ink:#B9333F;--rose-soft:#FCEBEC;--ease:cubic-bezier(.16,1,.3,1)} .ds-vs{--x:50%;position:relative;width:420px;height:236px;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#EFEDEB,#DCD9D6);font:500 13px Inter,system-ui,sans-serif;color:var(--ink)} .ds-cur,.ds-gym{position:absolute;inset:0} .ds-gym{background:linear-gradient(135deg,#F2F2F2,#BDBDBD);clip-path:inset(0 calc(100% - var(--x)) 0 0)} .ds-card{position:absolute;right:16px;top:28px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(20,20,22,.05),0 18px 36px -18px rgba(90,30,40,.35)} .ds-card small{display:block;color:var(--rose-ink);font-size:12px} .ds-ok{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--rose-fill);color:#fff;font-style:normal} .ds-pop{position:absolute;left:18px;top:40px;rotate:-3deg;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 8px;border-radius:999px;background:rgba(255,255,255,.8);box-shadow:0 0 0 1px rgba(20,20,22,.06),0 10px 24px -10px rgba(20,20,22,.35)} .ds-pop i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#2B2B30;color:#fff;font-style:normal} .ds-bar{position:absolute;left:var(--x);top:0;bottom:0;width:2px;translate:-1px 0;background:#fff} .ds-bar b{position:absolute;left:50%;top:50%;translate:-50% -50%;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.75);box-shadow:0 6px 18px rgba(20,20,22,.18);font-weight:600}"
+    },
+    {
+      "name": "Hero Foot: Rating Badge and Film Toggle",
+      "kind": "custom",
+      "refersTo": "rating-badge",
+      "description": "Beside the member stories: rose stars read as a measurement. (The Pause film toggle was removed on 7 Dec at the user's request.)",
+      "html": "<div class=\"ds-foot\"><a class=\"ds-gb\" href=\"#\"><span class=\"ds-st\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"currentColor\"><path d=\"m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z\"/></svg><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"currentColor\"><path d=\"m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z\"/></svg><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"currentColor\"><path d=\"m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z\"/></svg><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"currentColor\"><path d=\"m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z\"/></svg><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"currentColor\"><path d=\"m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z\"/></svg></span><b>4.8</b><span>on Google · 25 reviews</span></a><button class=\"ds-tg\" type=\"button\"><svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" fill=\"currentColor\"><path d=\"M7 5h3.5v14H7zM13.5 5H17v14h-3.5z\"/></svg>Pause film</button></div>",
+      "css": ":host{--night:#0E0E10;--night-2:#18181B;--ink:#141416;--ink-2:#2B2B30;--grey:#5E5E66;--grey-2:#8B8B93;--stone:#F4F4F3;--paper:#FFFFFF;--line:rgba(20,20,22,.10);--line-2:rgba(20,20,22,.18);--line-d:rgba(255,255,255,.14);--on-d:rgba(255,255,255,.92);--on-d-2:rgba(255,255,255,.66);--rose:#E0505A;--rose-fill:#C7414C;--rose-ink:#B9333F;--rose-soft:#FCEBEC;--ease:cubic-bezier(.16,1,.3,1)} .ds-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:24px;background:var(--night);border-radius:20px} .ds-gb{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px 0 14px;border-radius:999px;border:1px solid var(--line-d);background:rgba(255,255,255,.05);color:#fff;font:400 14.5px Inter,system-ui,sans-serif;text-decoration:none;transition:border-color .3s var(--ease)} .ds-gb:hover{border-color:#fff} .ds-gb:focus-visible,.ds-tg:focus-visible{outline:2px solid var(--rose);outline-offset:3px} .ds-st{display:inline-flex;gap:1px;color:var(--rose)} .ds-gb b{font:500 18px/1 Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em} .ds-tg{margin-left:auto;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px 0 12px;border-radius:999px;border:1px solid var(--line-d);background:rgba(14,14,16,.3);color:#fff;font:500 13.5px Inter,system-ui,sans-serif;cursor:pointer;transition:border-color .3s var(--ease)} .ds-tg:hover{border-color:#fff}"
+    },
+    {
+      "name": "Member Story Rail",
+      "kind": "card",
+      "refersTo": "story-card",
+      "description": "A snap rail of 9:16 story cards with a frosted duration chip and name + role. (The site dropped the tabs shown here on 7 Dec night: creators and members now share one rail, a creator first.)",
+      "html": "<div class=\"ds-st-sec\"><div class=\"ds-seg\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\">All <small>14</small></button><button role=\"tab\" aria-selected=\"false\">Weight loss <small>5</small></button></div><ul class=\"ds-rail\"><li><button class=\"ds-sc\"><span class=\"ds-play\"><svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" fill=\"currentColor\"><path d=\"M7 4.5v15l12.5-7.5z\"/></svg>1:42</span><span class=\"ds-t\"><b>Anita</b><span>Lost 9 kg in 6 months</span></span></button></li><li><button class=\"ds-sc\"><span class=\"ds-play\"><svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" fill=\"currentColor\"><path d=\"M7 4.5v15l12.5-7.5z\"/></svg>0:58</span><span class=\"ds-t\"><b>Rahul</b><span>Back to running</span></span></button></li></ul></div>",
+      "css": ":host{--night:#0E0E10;--night-2:#18181B;--ink:#141416;--ink-2:#2B2B30;--grey:#5E5E66;--grey-2:#8B8B93;--stone:#F4F4F3;--paper:#FFFFFF;--line:rgba(20,20,22,.10);--line-2:rgba(20,20,22,.18);--line-d:rgba(255,255,255,.14);--on-d:rgba(255,255,255,.92);--on-d-2:rgba(255,255,255,.66);--rose:#E0505A;--rose-fill:#C7414C;--rose-ink:#B9333F;--rose-soft:#FCEBEC;--ease:cubic-bezier(.16,1,.3,1)} .ds-st-sec{background:var(--night);padding:24px;border-radius:20px} .ds-seg{display:inline-flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line-d)} .ds-seg button{height:42px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:var(--on-d-2);font:500 14.5px Inter,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background-color .35s var(--ease),color .35s var(--ease)} .ds-seg button:hover{color:#fff} .ds-seg small{font-size:12.5px;opacity:.72;font-variant-numeric:tabular-nums} .ds-seg button[aria-selected=true]{background:#fff;color:var(--ink)} .ds-rail{list-style:none;margin:20px 0 0;padding:0;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory} .ds-rail li{flex:none;width:200px;scroll-snap-align:start} .ds-sc{position:relative;display:block;width:100%;aspect-ratio:9/16;border:0;padding:0;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#3a2c20,#18181B);color:#fff;cursor:pointer;text-align:left} .ds-sc::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,14,16,.9) 0%,rgba(14,14,16,.5) 24%,rgba(14,14,16,0) 48%)} .ds-sc:focus-visible{outline:2px solid #fff;outline-offset:3px} .ds-play{position:absolute;z-index:2;top:14px;left:14px;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border-radius:999px;background:rgba(14,14,16,.55);backdrop-filter:blur(10px);font:500 13px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;transition:background-color .3s var(--ease),color .3s var(--ease)} .ds-sc:hover .ds-play,.ds-sc:focus-visible .ds-play{background:#fff;color:var(--ink)} .ds-t{position:absolute;z-index:2;left:18px;right:18px;bottom:18px;display:grid;gap:5px} .ds-t b{font:500 21px/1.12 Manrope,system-ui,sans-serif;letter-spacing:-.02em} .ds-t span{font:400 14px/1.35 Inter,system-ui,sans-serif;color:rgba(255,255,255,.78)}"
+    },
+    {
+      "name": "Assessment Chapter List",
+      "kind": "custom",
+      "refersTo": "film-stage",
+      "description": "Ruled chapters for the 9:16 assessment film: tabular time, name, line, and a 2px rose playback bar.",
+      "html": "<ol class=\"ds-ch\"><li><button><span class=\"ds-tm\">0:00</span><span class=\"ds-n\"><b>Vitals</b><small>Blood pressure and resting heart rate</small></span><span class=\"ds-bar\"><i style=\"--p:1\"></i></span></button></li><li><button class=\"on\" aria-current=\"step\"><span class=\"ds-tm\">0:24</span><span class=\"ds-n\"><b>Body composition</b><small>Fat, muscle and water, by segment</small></span><span class=\"ds-bar\"><i style=\"--p:.45\"></i></span></button></li><li><button><span class=\"ds-tm\">0:51</span><span class=\"ds-n\"><b>Posture</b><small>Alignment from front and side</small></span><span class=\"ds-bar\"><i></i></span></button></li></ol>",
+      "css": ":host{--night:#0E0E10;--night-2:#18181B;--ink:#141416;--ink-2:#2B2B30;--grey:#5E5E66;--grey-2:#8B8B93;--stone:#F4F4F3;--paper:#FFFFFF;--line:rgba(20,20,22,.10);--line-2:rgba(20,20,22,.18);--line-d:rgba(255,255,255,.14);--on-d:rgba(255,255,255,.92);--on-d-2:rgba(255,255,255,.66);--rose:#E0505A;--rose-fill:#C7414C;--rose-ink:#B9333F;--rose-soft:#FCEBEC;--ease:cubic-bezier(.16,1,.3,1)} .ds-ch{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);background:var(--paper)} .ds-ch li{border-bottom:1px solid var(--line)} .ds-ch button{position:relative;width:100%;display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:baseline;padding:15px 0;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink);font:inherit} .ds-ch button:focus-visible{outline:2px solid var(--rose);outline-offset:3px} .ds-tm{font:400 14px Inter,system-ui,sans-serif;color:var(--grey);font-variant-numeric:tabular-nums} .ds-n{display:grid;gap:3px} .ds-ch b{font:500 19px/1.25 Manrope,system-ui,sans-serif;letter-spacing:-.012em;transition:color .3s var(--ease)} .ds-ch small{font:400 14.5px Inter,system-ui,sans-serif;color:var(--grey)} .ds-ch button:hover b{color:var(--grey)} .ds-bar{position:absolute;left:0;right:0;bottom:-1px;height:2px;overflow:hidden} .ds-bar i{display:block;height:100%;background:var(--rose);transform-origin:left;transform:scaleX(var(--p,0))} .ds-ch button.on .ds-tm{color:var(--rose-ink)}"
+    },
+    {
+      "name": "Goal Card",
+      "kind": "custom",
+      "refersTo": "gl-c",
+      "description": "The user's pink card on white: a 19–32px name, one 13–15.5px grey line and a small white pill on the left; a cut-out person on the right standing on the bottom edge; the whole card links."
+    },
+    {
+      "name": "Member Wall",
+      "kind": "custom",
+      "refersTo": "cw",
+      "description": "Rows of rounded member photos with one rose caps word in each, zigzagging; stories open their films; scroll drift and hover focus."
+    },
+    {
+      "name": "Question Card",
+      "kind": "custom",
+      "refersTo": "fq-q",
+      "description": "A white rounded details card with a thin plus that turns to a minus; a narrow centred column of them under a small label and head."
+    }
+  ],
+  "narrative": {
+    "northStar": "The Measured Room at Night",
+    "overview": "The site is a Kochi night outside and a measured white room inside. Real footage and photographs of the hub open and close each page (on Home, a muted film of the floor that shrinks into one card in the centre), and between them the content sits on paper-white and pale stone grounds, ruled by 1px hairlines like a lab report. Every interaction acts out the assessment. The visitor sees what the hub measures before they read about it: the film folding into one card between the hub's paragraph and its logo, a baseline story where the member stands in the middle while small cards collect, a scan and a glow pass over them and they shrink into one plan, the hub floor by floor, five professionals popping onto one ring, the hub drawn in white clay in a model of its street, a real Fitness Assessment played chapter by chapter, and a 90-day switch that redraws a regular plan as a measured one.",
+    "keyCharacteristics": [
+      "Night film and photo bands (hero film, member stories, the floors, final call) alternate with paper and stone content sections.",
+      "One accent, Cureocity rose. It marks readings and the honesty layer (\"Sample\", \"To confirm\"), and nothing decorative.",
+      "Manrope 500 display, tightly tracked. Inter body. Tabular numerals for every number a visitor might compare.",
+      "20px-radius photo plates, pill buttons, and hairline rules instead of boxes.",
+      "Signature interactions (7 Dec night, the user's drawings): the film that shrinks into one card between the hub's paragraph and its logo, the baseline story (three cards collect, an AI pill connects, one list prioritises, the member shrinks into Your plan), the floors rising one over another, and the team ring (five professionals pop on one at a time, after skydive.com). Secondary: member-story rail and player, the hub in numbers, the near-you map (the town rises round the hub, drawn in clay), the chaptered assessment film, the 90-day switch, the progress chart toggle, booking and join sheets, and the plan finder. (The measure section was removed at the user's request on 7 Dec, and the Health Blueprint body section on 7 Dec night.)",
+      "Every photo and film is Cureocity's own: real hub footage, footage stills, member-video posters. The only generated images are Cureocity's own brand creatives."
+    ],
+    "rules": [
+      {
+        "name": "The Measured Rose Rule",
+        "body": "Rose appears only where something is measured (readings, ratings, assessment progress) or where the site is being honest about what isn't confirmed yet (Sample, To confirm). It is never a button colour, a link colour, a background wash or an ornament.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Roses Rule",
+        "body": "Use rose for marks, rose-fill wherever white text sits on rose, and rose-ink for rose text on light grounds. Never put white text on rose (#E0505A), and never use rose itself as text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Reading Rule",
+        "body": "Every reading, price, step number and term button sets `font-variant-numeric: tabular-nums`, so numbers align and hold still when they change.",
+        "section": "typography"
+      },
+      {
+        "name": "The Single Weight Rule",
+        "body": "Display type is Manrope 500 at every size. Emphasis comes from size and tracking, not from bolder weights. The exceptions, each at the user's ask: \"Your best starts here\" (600 and 700, to their own design), the regular-gym heading (SemiBold, 600) and the price cards (names and prices at 600, after their reference).",
+        "section": "typography"
+      },
+      {
+        "name": "The Glass Over Photos Rule",
+        "body": "Backdrop blur is used only when UI floats over a photograph or film (the report card, story duration pills, the assessment now-playing chip, the building caption, the action bar). It never appears on flat content grounds.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep rose to readings, measurement marks and the honesty layer (Sample, To confirm). Use rose-fill under white text and rose-ink for rose text on light grounds.",
+      "**Do** set every reading, price and step number in tabular numerals. Readings use Manrope 500 with units in smaller Inter grey.",
+      "**Do** give every icon and marker a visible text label: the hero facts, the film card's \"Watch hub tour\", the team ring's five circles (each named beside it), the near-you map's pins and road names, the \"Follow us\" pills (Instagram, YouTube, LinkedIn), the baseline's cards, scan labels, AI pill and plan rows, crew role pills, \"Get in touch\", the player's \"Close\", the rating badge (score plus \"on Google · N reviews\") and footer social links. Icons are 1.6px-stroke inline SVG.",
+      "**Do** use only Cureocity's own imagery: real hub footage, stills from it, and posters from member videos, each with a provenance sidecar (`*.webp.json`). The only generated images allowed are Cureocity's own brand creatives (the Orb hero; the measure portrait and hologram left the site with the measure), labelled as such in their sidecar. Keep unknown facts as visible \"To confirm\" notes. The member photo in the baseline section is the exception, at the user's request (7 Dec night), labelled in its sidecar as supplied by the user, origin not stated. The hub on the near-you map is drawn in clay by the site's own code, its shape read from the user's render.",
+      "**Do** load film poster-first: the still paints, the video fades in on `playing`, and it plays only while on screen.",
+      "**Do** separate lists and facts with 1px hairline rules, and reserve night for the one highlighted card in a set.",
+      "**Do** honour reduced motion: every animation and transition collapses to instant, the film stage does not pin (the hero film stays on its poster, and the paragraph and the logo sit side by side, fully lit), the baseline does not pin (it stacks, centred and complete), the assessment film and closing loop do not autoplay (posters stay), the floors do not pin and load no film (their stills stay), the numbers show their final figures, the team ring stands complete, and the near-you map stands complete."
+    ],
+    "donts": [
+      "**Don't** use rose for buttons, links, section backgrounds, headings or decoration.",
+      "**Don't** replace Manrope or Inter, or set display type heavier than 500.",
+      "**Don't** build feature rows of same-size icon cards, or open on a dark hero of a sweaty lifter over a stats band.",
+      "**Don't** put kickers or eyebrow labels above headlines. Headlines stand alone with a lead beneath.",
+      "**Don't** use hard offset shadows or visible borders on cards. Use a ring outline and soft negative-spread lift.",
+      "**Don't** use generated people, places or stock imagery, and don't present a sample report as real.",
+      "**Don't** reintroduce a moving ticker or marquee; proof is a static, labelled strip.",
+      "**Don't** write \"premium\", \"luxury\" or \"gym\" for Cureocity. Write \"Cureocity Intelligence\", never \"core\". State no health claim the hub can't stand behind."
+    ]
+  }
+}
