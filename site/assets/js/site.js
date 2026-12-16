@@ -783,9 +783,10 @@
       el.getBoundingClientRect(); el.style.transition = '';
       el.classList.add('show'); layout(); return el;
     };
-    // a wait that only counts down while the card is on screen
+    // a wait that only counts down while the card is on screen (and naps between checks while it is not)
     const wait = ms => new Promise(res => { let left = ms, last = performance.now();
-      const step = now => { if (seen) left -= Math.min(now - last, 100); last = now; left <= 0 ? res() : requestAnimationFrame(step); };
+      const step = () => { const now = performance.now(); if (seen) left -= Math.min(now - last, 100); last = now;
+        if (left <= 0) res(); else if (seen) requestAnimationFrame(step); else setTimeout(step, 250); };
       requestAnimationFrame(step); });
     const flash = () => { glow.classList.remove('flash'); void glow.offsetWidth; glow.classList.add('flash'); };
     const converse = async () => {
@@ -801,11 +802,65 @@
         if (i % SCRIPT.length === SCRIPT.length - 1) await wait(1200);
       }
     };
-    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .3 }).observe(bw);
-    else seen = true;
+    // phones (16 Dec): the card shows the Orb app instead of the member, so this thread rests there
+    const am = matchMedia('(max-width: 700px)');
+    let vis = false;
+    const look = () => { seen = vis && !am.matches; };
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { vis = e.isIntersecting; look(); }, { threshold: .3 }).observe(bw);
+    else vis = true;
+    look(); am.addEventListener('change', look);
     if (RM) { [SCRIPT[2], SCRIPT[3]].forEach(add); }
     else converse();
     if ('ResizeObserver' in window) new ResizeObserver(() => { measure(); layout(); }).observe(bw);
+
+    /* phones: the Orb app on the card (the user, 16 Dec). A question is typed into "Ask anything…" and sent; Orb thinks, says what it
+       connected and answers. The first exchange is already on the screen; two more follow, then the screen clears and it begins
+       again. It runs only while the card is on screen. With reduced motion the first exchange stands. */
+    const app = $('.bs-app', bw);
+    if (app && !RM && 'animate' in Element.prototype) {
+      const chat = $('.bs-chat', app), ask = $('.bs-ask', app), ty = $('.bs-ty', app);
+      const on = () => vis && am.matches;
+      const CHAT = [
+        { q: 'Why do I feel so tired today?', k: 'Connected 7 health signals', s: 'Worked across your health data', a: 'Late dinner and low recovery yesterday are the most likely reasons.' },
+        { q: 'What should I do today?', k: 'Planning', s: 'Worked across your health data', a: 'Try a lighter workout, 2.5 L of water and finish dinner before 8:30 PM.' },
+        { q: 'Long day. I only have 15 min tonight.', k: 'Plan updated', s: 'Your coach’s plan, made to fit', a: 'No problem. Today’s workout is now 15 min, at home.' }
+      ];
+      const pause = ms => new Promise(res => { let left = ms, last = performance.now();
+        const step = () => { const now = performance.now(); if (on()) left -= Math.min(now - last, 100); last = now;
+          if (left <= 0) res(); else if (on()) requestAnimationFrame(step); else setTimeout(step, 250); };
+        requestAnimationFrame(step); });
+      const node = (tag, cls, html) => { const e = d.createElement(tag); e.className = cls; e.innerHTML = html; return e; };
+      // a change to the thread: what was there glides up to make room (FLIP), and what has gone well above the fade leaves
+      const grow = fn => {
+        const kids = [...chat.children], was = kids.map(k => k.getBoundingClientRect().top);
+        fn();
+        kids.forEach((k, i) => { const dy = was[i] - k.getBoundingClientRect().top;
+          if (Math.abs(dy) > .5) k.animate([{ transform: `translate3d(0, ${dy}px, 0)` }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.16, 1, .3, 1)' }); });
+        while (chat.children.length > 5) chat.firstElementChild.remove();
+      };
+      const clear = async () => { chat.classList.add('bs-clear'); await pause(650); chat.replaceChildren(); chat.classList.remove('bs-clear'); await pause(450); };
+      const talk = async () => {
+        await pause(1600);
+        for (let i = 1; ; i++) {
+          if (i === CHAT.length) { await pause(1200); await clear(); i = 0; }
+          const m = CHAT[i];
+          ask.classList.add('typ'); ty.textContent = '';
+          await pause(380);
+          for (let c = 1; c <= m.q.length; c++) { ty.textContent = m.q.slice(0, c); await pause(m.q[c - 1] === ' ' ? 70 : 38); }
+          await pause(460);
+          ask.classList.remove('typ'); ty.textContent = '';
+          grow(() => chat.appendChild(node('p', 'bs-q bs-new', m.q)));
+          await pause(700);
+          const a = node('div', 'bs-a bs-new', '<p class="bs-k think"><b>Connecting your health signals</b><span>Orb is reading your data</span></p>');
+          grow(() => chat.appendChild(a));
+          await pause(1700);
+          const k = $('.bs-k', a); k.classList.remove('think'); k.innerHTML = `<b>${m.k}</b><span>${m.s}</span>`;
+          grow(() => a.appendChild(node('p', 'bs-r bs-new', m.a)));
+          await pause(3000);
+        }
+      };
+      talk();
+    }
   }
 
   /* ---------- the hub in numbers: one row of figures drifting slowly left, its ends fading out (CSS); the figure nearest the
@@ -1092,11 +1147,12 @@
     const paint = () => {
       pend = false; if (!on) return;
       const x = sc.scrollLeft;
-      its.forEach((it, i) => { const k = Math.min(Math.abs((offs[i] - offs[0] - x) / step), 1); it.style.scale = (1 - .05 * k).toFixed(4); });
+      its.forEach((it, i) => { const sx = (offs[i] - offs[0] - x) / step, k = Math.min(Math.abs(sx), 1);
+        it.style.scale = (1 - .05 * k).toFixed(4); it.style.setProperty('--sx', Math.max(-1, Math.min(1, sx)).toFixed(3)); });
     };
     const measure = () => {
       on = phone.matches && sc.scrollWidth > sc.clientWidth + 4;
-      if (!on) { its.forEach(it => { it.style.scale = ''; }); return; }
+      if (!on) { its.forEach(it => { it.style.scale = ''; it.style.removeProperty('--sx'); }); return; }
       offs = its.map(it => it.offsetLeft); step = Math.max(1, offs[1] - offs[0]); paint();
     };
     sc.addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(paint); } }, { passive: true });
@@ -1104,19 +1160,63 @@
     measure(); addEventListener('load', measure);
   });
 
-  // section heads: on phones a heading and the line under it settle in together the first time they come up the screen
-  // (only heads that start below the fold; they are in the page either way)
-  if (!RM && phone.matches && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(en => {
-      if (!en.isIntersecting) return;
-      io.unobserve(en.target); requestAnimationFrame(() => en.target.classList.add('go'));
-    }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+  /* arrivals (the user, 16 Dec: the calm phone layout scrolled past like a still page; make scrolling exciting, with nothing pinned).
+     Each part is tied to the scroll: --a runs 0 → 1 (eased) from the moment its top comes onto the screen until it is about 40% up
+     it, and runs back if you scroll back up. Titles rise with their line a beat behind; the start and goal cards rise and grow while
+     the member or the phone in them lifts a little more (depth); the swipe rows fan in from the right; the ecosystem photo settles
+     from close up; lists and actions come in row by row. Everything is in place by default: html.mo (phones, no reduced motion)
+     turns it on. */
+  if (!RM && phone.matches) {
+    const AR = [], got = new Set();
+    const reg = (els, cls, span = .4, lag = 0) => els.forEach(el => {
+      if (!el || got.has(el)) return; got.add(el); el.classList.add(cls); AR.push({ el, span, lag, s: 0, e: 1, v: -1 }); });
     $$('h2.d2, h2.d3, h2.bs-head, h2.fq-h, h2.st-h, h2.bd-h, h2.tp-h, #fl-h, h2.bj-h').forEach(h => {
-      if (h.getBoundingClientRect().top < innerHeight * .9) return;
-      const n = h.nextElementSibling, l = n && (n.matches('.lead, .bj-p') ? n : n.matches('.stack') && $('.lead', n)), els = [h];
-      if (l) els.push(l);
-      els.forEach((e, k) => { e.classList.add('rv'); e.style.setProperty('--k', k); io.observe(e); });
+      if (h.closest('.hx, .fc, .nav, .sheet, dialog')) return;
+      reg([h], 'ar-t', .34);
+      const n = h.nextElementSibling, l = n && (n.matches('.lead, .bj-p, .tp-p') ? n : n.matches('.stack') ? $('.lead', n) : null);
+      if (l) reg([l], 'ar-t', .34, .045);
     });
+    reg($$('.bs-card, .bs-wide, .gl-c'), 'ar-c', .5);
+    reg($$('.rail, .tiers, .fl-list').filter(r => r.scrollWidth > r.clientWidth + 4), 'ar-r', .45);   // the Orb cards have their own entrance
+    $$('.ar-r').forEach(r => [...r.children].forEach((c, i) => c.style.setProperty('--i', Math.min(i, 3))));
+    reg($$('.tp-stage'), 'ar-z', .6);
+    reg($$('.fq-q, .nb-facts > li, .bd-pts > li, .bill, .rail-foot, .st-head .gbadge, .ob-cta, .bd-cta, .nb-acts, .fq-more, .fq-acts, .cw-ft .row'), 'ar-l', .3);
+    const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+    const measure = () => {
+      const H = innerHeight, max = Math.max(0, root.scrollHeight - H);
+      AR.forEach(a => { const t = topOf(a.el) + a.lag * H; a.s = t - H; a.e = Math.max(a.s + 1, Math.min(a.s + a.span * H, max)); });
+    };
+    const paint = () => {
+      const y = scrollY;
+      AR.forEach(a => {
+        let v = (y - a.s) / (a.e - a.s); v = v <= 0 ? 0 : v >= 1 ? 1 : 1 - Math.pow(1 - v, 3); v = Math.round(v * 400) / 400;
+        if (v !== a.v) { a.v = v; a.el.style.setProperty('--a', v); }
+      });
+    };
+    root.classList.add('mo'); measure(); paint();
+    onScrollFrame(paint);
+    let rq = 0; const re = () => { cancelAnimationFrame(rq); rq = requestAnimationFrame(() => { measure(); paint(); }); };
+    addEventListener('resize', re); addEventListener('load', re);
+    if ('ResizeObserver' in window) new ResizeObserver(re).observe(d.body);
+
+    // the hub in numbers count up from zero the first time the row comes into view, each figure keeping its width as it counts
+    const nmw = $('[data-nums]');
+    if (nmw && 'IntersectionObserver' in window) {
+      const vs = $$('.nm-v', nmw).map(b => { const t = b.textContent.trim(), m = t.match(/^([\d,]+)(.*)$/);
+        return m && { b, t, n: +m[1].replace(/,/g, ''), suf: m[2], comma: m[1].includes(',') }; }).filter(Boolean);
+      const io = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return; io.disconnect();
+        vs.forEach(v => { v.b.style.minWidth = v.b.offsetWidth + 'px'; });
+        const t0 = performance.now(), D = 1700;
+        const f = now => {
+          const k = Math.min(1, (now - t0) / D), q = 1 - Math.pow(1 - k, 4);
+          vs.forEach(v => { const x = Math.round(v.n * q); v.b.textContent = (v.comma ? x.toLocaleString('en-US') : x) + v.suf; });
+          if (k < 1) requestAnimationFrame(f); else vs.forEach(v => { v.b.textContent = v.t; v.b.style.minWidth = ''; });
+        };
+        requestAnimationFrame(f);
+      }, { threshold: .6 });
+      io.observe(nmw);
+    }
   }
 
   // the baseline on phones stacks, and plays once as each part comes into view: a scan passes down the member and the three

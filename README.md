@@ -46,7 +46,7 @@ python3 -m http.server 8000     # then open http://localhost:8000
 
 - **Desktop and large tablets:** the pinned scroll sequences switch on by window size. The hero film shrinks into the page at 1024px wide and 560px tall or more. The baseline story pins and plays at 1100 × 640 or more. The floors pin and lift above 900px wide and at 600px tall or more.
 - **Tablets** (761–1080px): the header takes its white bar as soon as the page moves; below those sizes the sequences show as plain stacked sections.
-- **Phones** (760px and under): the calm layout. Every section title is centred and the same size, each section has one main action, the baseline stacks and plays once, and the floors become a swipe row. See "Phones: the calm layout" in `DESIGN.md`.
+- **Phones** (760px and under): the calm layout. Every section title is centred and the same size, each section has one main action, the baseline stacks and plays once, and the floors become a swipe row. Parts arrive with the scroll (`html.mo`, `--a` set by `site.js`), and the Orb start card shows a live Orb app phone (700px and under). See "Phones: the calm layout" and "Phones: Orb app and scroll arrivals" in `DESIGN.md`.
 - **Reduced motion:** every animation is switched off and all content is shown complete. Keep it that way.
 
 ## Deploy

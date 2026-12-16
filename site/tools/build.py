@@ -505,6 +505,18 @@ def home():
     # "Explore Orb" on all three). On the Orb card a conversation with Orb rises out of the member's phone, as on the Orb website's
     # hero (the user, same night); site.js writes it.
     bs_graph = '''<svg class="bs-graph" viewBox="0 0 134 52" aria-hidden="true" focusable="false"><defs><linearGradient id="bsLn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F2A143"/><stop offset=".6" stop-color="#F8BE70"/><stop offset="1" stop-color="#FFE0B6"/></linearGradient></defs><path class="ln" d="M3 5L32 7C52 9 64 31 90 39C104 43 114 45 125 46" pathLength="1"/><circle class="en" cx="127" cy="46" r="5.6"/></svg>'''
+    # phones (the user, 16 Dec): on a phone the Orb card shows the Orb app instead of the member with his phone, as a phone mockup
+    # rising out of the card. Its screen follows the real Orb app chat (Orb Website assets, phone-app-chat): a question, the signals
+    # Orb connected, its answer, and "Ask anything…" at the foot. site.js types each question into the bar, sends it and lets Orb
+    # answer, a conversation at a time, while the card is on screen. The first exchange is in the page, so without JavaScript or
+    # with reduced motion the phone shows it complete. The mockup is a picture (aria-hidden); the card's title carries the meaning.
+    wave = '<svg class="bs-wv" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3"/></svg>'
+    send = '<svg class="bs-sd" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>'
+    bs_app = f'''<div class="bs-app" aria-hidden="true"><div class="bs-dev"><div class="bs-scr">
+            <div class="bs-chat"><p class="bs-q">Why do I feel so tired today?</p>
+              <div class="bs-a"><p class="bs-k"><b>Connected 7 health signals</b><span>Worked across your health data</span></p><p class="bs-r">Late dinner and low recovery yesterday are the most likely reasons.</p></div></div>
+            <div class="bs-ask"><span class="bs-in"><span class="bs-ph">Ask anything…</span><span class="bs-ty"></span></span><span class="bs-go">{wave}{send}</span></div>
+            <i class="bs-hm"></i></div></div></div>'''
     start = f'''<section class="sec bs" id="start"><div class="wrap">
       <h2 class="bs-head">Your best starts here</h2>
       <div class="bs-box"><div class="bs-grid">
@@ -522,7 +534,8 @@ def home():
           <h3 class="bs-wt">What works for<br> your health?<br> Orb tells you first.</h3>
           <img class="bs-cut" src="/assets/img/bs-phone-man.webp" alt="" width="920" height="598" loading="lazy" decoding="async">
           <span class="bs-glow" aria-hidden="true"></span><div class="bs-thread" aria-hidden="true"></div>
-          <span class="bs-pill">Explore Orb<span class="sr"> (opens the Orb website)</span></span></a>
+          <span class="bs-pill">Explore Orb<span class="sr"> (opens the Orb website)</span></span>
+          {bs_app}</a>
       </div></div></div></section>'''
 
     # the baseline (the user's brief, 7 Dec night, second pass, after small glass cards on a photo, a "Thinking…" orb and an "Ask" pill):
